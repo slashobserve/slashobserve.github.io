@@ -1,5 +1,6 @@
 ---
 import AnswerCard from "./AnswerCard.astro"
+import InboxBell from "./InboxBell.astro"
 import Mark from "./Mark.astro"
 import Mention from "./Mention.astro"
 import Panel from "./Panel.astro"
@@ -47,6 +48,7 @@ const icons = {
         <span class="ghost"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.more} /></span>
         <span class="ghost"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.share} />Share</span>
         <span class="ghost pressed"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.activity} /></span>
+        <InboxBell count="2" />
       </span>
     </div>
     <div class="body">
@@ -113,11 +115,11 @@ const icons = {
                 <Mark kind="agent" size={20} />
                 <div class="content">
                   <p class="line"><span class="who">Observe Agent for admin</span><span class="k when">09:13</span></p>
-                  <p class="text">Answered.</p>
                   <p class="k run-link">View the run</p>
                   <AnswerCard
                     answer="The checkout errors are failed payment charges: payment has returned Payment request failed. Invalid token. for about half of the charges since 16:43."
                     change="Add a panel of payment charge errors by service."
+                    create
                   />
                 </div>
               </div>
