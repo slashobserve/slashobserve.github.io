@@ -19,6 +19,11 @@ import NewObservation from "../product/NewObservation.astro"
         Or ask the agent a question. Every investigation opens an observation, shows its run on the page while it works, and writes its
         conclusion and evidence there as blocks. That needs a model on the server.
       </p>
+      <p class="lead">
+        When the agent names a root cause, the page shows it in a short summary above the answer, with the onset, the impact, its
+        confidence, the causes it ruled out and the next steps, or says it found no incident. Search finds the observation by the
+        root cause component.
+      </p>
     </div>
     <div slot="end" data-in-view="rise">
       <Stage><NewObservation /></Stage>
