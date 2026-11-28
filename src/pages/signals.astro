@@ -1,6 +1,7 @@
 ---
 import LogsPage from "../components/product/LogsPage.astro"
 import PanelEditorPreview from "../components/product/PanelEditorPreview.astro"
+import TracesList from "../components/product/TracesList.astro"
 import TraceView from "../components/product/TraceView.astro"
 import StoreStrip from "../components/signals/StoreStrip.astro"
 import StoresTable from "../components/signals/StoresTable.astro"
@@ -28,10 +29,13 @@ import MarketingLayout from "../layouts/MarketingLayout.astro"
   <Section>
     <SectionHead
       eyebrow="Traces"
-      title="The trace view."
-      lead="A waterfall per trace, with the critical path outlined, a search inside the trace and the span's attributes, events and links beside it. A span shows the logs that carry its trace id. Tempo, Jaeger or the OpenTelemetry tables in ClickHouse, with TraceQL, a Jaeger search or SQL behind it."
+      title="The list, then the trace."
+      lead="The Traces list plots each trace by its duration over time, so a slow one stands out; click a dot to open it or drag across the chart to select some. A waterfall per trace, with the critical path outlined, a search inside the trace and the span's attributes, events and links beside it. A span shows the logs that carry its trace id. Tempo, Jaeger or the OpenTelemetry tables in ClickHouse, with TraceQL, a Jaeger search or SQL behind it."
     />
-    <div data-in-view="rise"><TraceView /></div>
+    <div class="traces-stack">
+      <div data-in-view="rise"><TracesList /></div>
+      <div data-in-view="rise"><TraceView /></div>
+    </div>
   </Section>
   <Section sunk>
     <Split>
@@ -69,6 +73,12 @@ import MarketingLayout from "../layouts/MarketingLayout.astro"
 </script>
 
 <style>
+  .traces-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
   .logs-wrap {
     padding-bottom: 96px;
   }
@@ -76,6 +86,10 @@ import MarketingLayout from "../layouts/MarketingLayout.astro"
   @media (max-width: 900px) {
     .logs-wrap {
       padding-bottom: 64px;
+    }
+
+    .traces-stack {
+      gap: 32px;
     }
   }
 </style>
