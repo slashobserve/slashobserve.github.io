@@ -14,7 +14,7 @@ const tallest = Math.max(...bars)
   <div class="volume-head">
     <span class="k">{total} lines in the last 1 hour</span>
     <span class="chips">
-      <span class="chip">All {total}</span>
+      <span class="chip on">All {total}</span>
       {
         levels.map(({ name, count, tone }) => (
           <span class="chip">
@@ -59,16 +59,21 @@ const tallest = Math.max(...bars)
     gap: 5px;
     padding: 1px 7px;
     border-radius: 6px;
-    background: var(--muted);
+    color: var(--mfg);
     font-weight: 500;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
 
+  .chip.on {
+    background: var(--muted);
+    color: var(--fg);
+  }
+
   .chip i {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
     background: var(--tone);
   }
 
