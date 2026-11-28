@@ -18,6 +18,12 @@ const selected = SPANS.find((span) => span.selected) ?? ROOT
 const ERROR_COUNT = SPANS.filter((span) => span.error).length
 const close = '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
 const search = '<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>'
+const clock = '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'
+const list = '<path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/>'
+const dashboard =
+  '<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>'
+const notebook =
+  '<path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9.5 8h5"/><path d="M9.5 12H16"/><path d="M9.5 16H14"/>'
 const copy = '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>'
 const download = '<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>'
 ---
@@ -34,10 +40,10 @@ const download = '<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 
           <span class="title">{ROOT.service} {ROOT.operation}</span>
         </span>
         <span class="row head-actions">
-          <span class="btn btn-sm">Last 1 hour</span>
-          <span class="btn btn-sm">Logs for this trace</span>
-          <span class="btn btn-sm hide-sm">Add to dashboard</span>
-          <span class="btn btn-sm hide-sm">Add to observation</span>
+          <span class="btn btn-sm"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={clock} />Last 1 hour</span>
+          <span class="btn btn-sm"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={list} />Logs for this trace</span>
+          <span class="btn btn-sm hide-sm"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={dashboard} />Add to dashboard</span>
+          <span class="btn btn-sm hide-sm"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={notebook} />Add to observation</span>
           <span class="icon-btn" role="img" aria-label="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={copy} /></span>
           <span class="icon-btn" role="img" aria-label="Download JSON"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={download} /></span>
           <InboxBell />
@@ -53,12 +59,14 @@ const download = '<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 
           <span class="k">Slowest service</span>{" "}
           {SLOWEST_ON_CRITICAL_PATH.service}, {SLOWEST_ON_CRITICAL_PATH.duration} on the critical path
         </span>
-        <span><span class="k">Trace</span> {TRACE_ID.slice(0, 8)}</span>
+        <span class="row trace-id"><span class="k">Trace</span> <span class="mono">{TRACE_ID.slice(0, 8)}</span><svg class="k" viewBox="0 0 24 24" aria-hidden="true" set:html={copy} /></span>
       </div>
       <div class="row tools">
         <span class="find"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={search} />Find in trace</span>
         <span class="btn btn-sm">Critical path</span>
         <span class="btn btn-sm">Errors only</span>
+        <span class="ghost hide-sm">Collapse all</span>
+        <span class="ghost hide-sm">Expand all</span>
       </div>
       <div class="waterfall">
         <div class="row legend">
@@ -216,6 +224,22 @@ const download = '<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 
     gap: 6px;
   }
 
+  .ghost {
+    padding: 0 6px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .tools .ghost:nth-last-child(2) {
+    margin-left: auto;
+  }
+
+  .trace-id {
+    display: inline-flex;
+    gap: 4px;
+  }
+
   .find {
     display: inline-flex;
     flex: 1;
@@ -359,6 +383,7 @@ const download = '<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 
   }
 
   .label {
+    overflow-wrap: anywhere;
     font-size: 13px;
     font-weight: 600;
   }

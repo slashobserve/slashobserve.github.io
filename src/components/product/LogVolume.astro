@@ -1,7 +1,7 @@
 ---
 interface Props {
   total: string
-  levels: { name: string; count: string; tone: "crit" | "warn" | "s1" }[]
+  levels: { name: string; count: string; tone: "crit" | "warn" | "s1" | "other" }[]
   bars: number[]
   ticks: string[]
 }
@@ -70,10 +70,14 @@ const tallest = Math.max(...bars)
     color: var(--fg);
   }
 
+  .chip i.tone-other {
+    --tone: var(--mfg);
+  }
+
   .chip i {
     width: 8px;
     height: 8px;
-    border-radius: 2px;
+    border-radius: 50%;
     background: var(--tone);
   }
 
