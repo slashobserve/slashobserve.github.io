@@ -3,15 +3,14 @@ import InboxBell from "./InboxBell.astro"
 import LevelIcon, { type Level } from "./LevelIcon.astro"
 import LogVolume from "./LogVolume.astro"
 import Window from "./Window.astro"
-import { HOST, TRACE_ID } from "./screen-ids"
-import { CHARGE_FAILED, CHECKOUT_SPAN_ID } from "./trace"
+import { HOST } from "./screen-ids"
+import { CHARGE_FAILED } from "./trace"
 
 interface LogLine {
   time: string
   service: string
   level: Level
   text: string
-  selected?: boolean
 }
 
 const QUERY = "service.name:checkout"
@@ -36,7 +35,7 @@ const lines: LogLine[] = [
     level: "Info",
     text: "payment went through (transaction_id: 8e0b5c3a-91d4-4f27-b6a8-3c7d1e9f2a05)",
   },
-  { time: "16:46:09.545", service: "checkout", level: "Error", text: CHARGE_FAILED, selected: true },
+  { time: "16:46:09.545", service: "checkout", level: "Error", text: CHARGE_FAILED },
   {
     time: "16:46:09.102",
     service: "checkout",
@@ -52,13 +51,30 @@ const lines: LogLine[] = [
   { time: "16:46:08.421", service: "checkout", level: "Error", text: CHARGE_FAILED },
 ]
 
-const columns = [
-  ["@timestamp", "2026-11-22T16:46:09.545Z"],
-  ["log.level", "error"],
-  ["service.name", "checkout"],
-  ["trace.id", TRACE_ID],
-  ["span.id", CHECKOUT_SPAN_ID],
+const INDEX = "logs"
+
+const selectedFields = [{ name: "service.name", kind: "k" }]
+
+const availableFields = [
+  { name: "@timestamp", kind: "d" },
+  { name: "container.id", kind: "k" },
+  { name: "error.type", kind: "k" },
+  { name: "host.name", kind: "k" },
+  { name: "http.status_code", kind: "#" },
+  { name: "log.level", kind: "k" },
+  { name: "message", kind: "t" },
+  { name: "service.version", kind: "k" },
+  { name: "span.id", kind: "k" },
+  { name: "trace.id", kind: "k" },
+  { name: "user.currency", kind: "k" },
 ]
+
+const fieldGroups = [
+  { title: "Selected", fields: selectedFields },
+  { title: "Available", fields: availableFields },
+]
+
+const fieldCount = selectedFields.length + availableFields.length
 
 const levels = [
   { name: "Error", count: "87", tone: "crit" },
@@ -73,7 +89,8 @@ const bars = [
 ]
 
 const chevron = '<path d="m6 9 6 6 6-6"/>'
-const close = '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
+const fieldsClose = '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/>'
+const chevronRight = '<path d="m9 18 6-6-6-6"/>'
 const bookmark = '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>'
 const clock = '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'
 const radio =
@@ -87,36 +104,64 @@ const copy = '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M
 
 <Window url={`${HOST}/logs/es?q=${QUERY}`} label="The logs page on an Elasticsearch datasource">
   <div class="logs">
-    <div class="main">
-      <div class="row head">
-        <span class="row crumbs">
-          <span class="k">Logs</span>
-          <span class="k" aria-hidden="true">/</span>
-          <span class="title">Elasticsearch</span>
-          <span class="lang">KQL</span>
-        </span>
-        <span class="row head-actions">
-          <span class="btn btn-sm"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={clock} />Last 1 hour</span>
-          <span class="btn btn-sm"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={radio} />Live tail</span>
-          <span class="divider hide-sm" aria-hidden="true"></span>
-          <span class="select hide-sm">Saved searches<svg viewBox="0 0 24 24" aria-hidden="true" set:html={chevron} /></span>
-          <span class="ghost hide-sm"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={bookmark} />Save search</span>
-          <span class="ghost hide-sm" role="img" aria-label="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={copy} /></span>
-          <InboxBell />
-        </span>
+    <div class="row head">
+      <span class="row crumbs">
+        <span class="k">Logs</span>
+        <span class="k" aria-hidden="true">/</span>
+        <span class="title">Elasticsearch</span>
+        <span class="lang">KQL</span>
+      </span>
+      <span class="row head-actions">
+        <span class="btn btn-sm"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={clock} />Last 1 hour</span>
+        <span class="btn btn-sm"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={radio} />Live tail</span>
+        <span class="divider hide-sm" aria-hidden="true"></span>
+        <span class="select hide-sm">Saved searches<svg viewBox="0 0 24 24" aria-hidden="true" set:html={chevron} /></span>
+        <span class="ghost hide-sm"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={bookmark} />Save search</span>
+        <span class="ghost hide-sm" role="img" aria-label="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={copy} /></span>
+        <InboxBell />
+      </span>
+    </div>
+    <div class="part">
+      <span class="seg" aria-hidden="true"><span>Builder</span><span class="on">KQL</span><span>Write a query</span></span>
+      <div class="mono code"><span class="k">1</span><span>{QUERY}</span></div>
+      <div class="row run">
+        <span class="k">+ Add filter</span>
+        <span class="btn btn-primary btn-sm">Run query</span>
       </div>
-      <div class="part">
-        <span class="seg" aria-hidden="true"><span>Builder</span><span class="on">KQL</span><span>Write a query</span></span>
-        <div class="mono code"><span class="k">1</span><span>{QUERY}</span></div>
-        <div class="row run">
-          <span class="k">+ Add filter</span>
-          <span class="btn btn-primary btn-sm">Run query</span>
+    </div>
+    <div class="part">
+      <LogVolume total="1,204" levels={[...levels]} bars={bars} ticks={["16:00", "16:20", "16:40"]} />
+    </div>
+    <div class="explore">
+      <aside class="fieldlist" aria-label="Fields">
+        <div class="fields-head">
+          <span class="fields-title">
+            <b>Fields</b>
+            <span class="k">From the {INDEX} mapping, {fieldCount} fields</span>
+          </span>
+          <svg class="k" role="img" aria-label="Hide fields" viewBox="0 0 24 24" set:html={fieldsClose} />
         </div>
-      </div>
-      <div class="part">
-        <LogVolume total="1,204" levels={[...levels]} bars={bars} ticks={["16:00", "16:20", "16:40"]} />
-      </div>
-      <div class="part results">
+        <span class="find k">Search field names</span>
+        {
+          fieldGroups.map(({ title, fields }) => (
+            <section class="group" aria-label={`${title} fields`}>
+              <h3 class="group-title k">
+                {title} <span>{fields.length}</span>
+              </h3>
+              <ul>
+                {fields.map(({ name, kind }) => (
+                  <li class="field">
+                    <svg class="k" viewBox="0 0 24 24" aria-hidden="true" set:html={chevronRight} />
+                    <span class="kind mono k" aria-hidden="true">{kind}</span>
+                    <span class="mono">{name}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+        }
+      </aside>
+      <div class="results">
         <div class="row bar">
           <span class="row">
             <span class="seg" aria-hidden="true"><span class="on">Documents</span><span>Patterns</span></span>
@@ -141,8 +186,8 @@ const copy = '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M
             <span>Message</span>
           </div>
           {
-            lines.map(({ time, service, level, text, selected }) => (
-              <div class:list={["line", { selected }]}>
+            lines.map(({ time, service, level, text }) => (
+              <div class="line">
                 <span class="mono">2026-11-22 {time}</span>
                 <span class="row level">
                   <LevelIcon level={level} />
@@ -156,52 +201,12 @@ const copy = '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M
         </div>
       </div>
     </div>
-    <aside class="pane" aria-label="Line details">
-      <div class="pane-head">
-        <span class="pane-title">
-          <b>Line</b>
-          <span class="k">2026-11-22 16:46:09.545, Error</span>
-        </span>
-        <svg class="k close" viewBox="0 0 24 24" aria-hidden="true" set:html={close} />
-      </div>
-      <span class="mono">{CHARGE_FAILED}</span>
-      <span class="row ids mono">
-        <span class="id">Trace {TRACE_ID.slice(0, 8)}</span>
-        <span class="id">Span {CHECKOUT_SPAN_ID}</span>
-      </span>
-      <span class="row actions">
-        <span class="btn btn-sm">Open trace</span>
-        <span class="ghost">Show context</span>
-        <span class="ghost">Copy line</span>
-        <span class="ghost">Copy link</span>
-      </span>
-      <span class="seg" aria-hidden="true"><span class="on">Table</span><span>JSON</span><span>Context</span></span>
-      <span class="section-title">Columns <span class="k">{columns.length}</span></span>
-      <div class="fields">
-        {
-          columns.map(([key, value]) => (
-            <>
-              <span class="k mono">{key}</span>
-              <span class="mono">{value}</span>
-            </>
-          ))
-        }
-      </div>
-    </aside>
   </div>
 </Window>
 
 <style>
   .logs {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
     font-size: 12px;
-  }
-
-  .main {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
   }
 
   .head,
@@ -239,8 +244,7 @@ const copy = '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M
   }
 
   .head-actions,
-  .options,
-  .actions {
+  .options {
     flex-wrap: wrap;
     gap: 6px;
   }
@@ -330,8 +334,110 @@ const copy = '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M
     gap: 10px;
   }
 
+  .explore {
+    display: grid;
+    grid-template-columns: 248px minmax(0, 1fr);
+    border-top: 1px solid var(--border);
+  }
+
+  .fieldlist {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 12px 10px;
+    overflow: hidden;
+    contain: size;
+    border-right: 1px solid var(--border);
+  }
+
+  .fields-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 6px;
+  }
+
+  .fields-title {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .fields-title b {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .find {
+    padding: 4px 8px;
+    margin: 0 6px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .group-title {
+    margin: 0;
+    padding: 4px 6px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .group-title span {
+    margin-left: 4px;
+    font-weight: 400;
+  }
+
+  .fieldlist ul {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .field {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 26px;
+    padding: 0 4px 0 6px;
+    min-width: 0;
+  }
+
+  .kind {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 18px;
+    height: 16px;
+    border-radius: 4px;
+    background: var(--muted);
+    font-size: 9px;
+    font-weight: 600;
+  }
+
+  .field > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .results {
-    padding-bottom: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding: 12px 14px 6px;
   }
 
   .table {
@@ -361,75 +467,13 @@ const copy = '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M
     text-overflow: ellipsis;
   }
 
-  .selected {
-    background: var(--accent-container);
-  }
-
-  .pane {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    min-width: 0;
-    padding: 12px 14px;
-    border-left: 1px solid var(--border);
-  }
-
-  .pane-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .pane-title {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .pane-title b {
-    font-size: 13px;
-    font-weight: 600;
-  }
-
-  .close {
-    width: 14px;
-    height: 14px;
-  }
-
-  .ids {
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .id {
-    padding: 1px 6px;
-    border-radius: 4px;
-    background: var(--muted);
-  }
-
-  .section-title {
-    font-weight: 600;
-  }
-
-  .fields {
-    display: grid;
-    grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
-    gap: 6px 12px;
-  }
-
-  .fields span {
-    overflow-wrap: anywhere;
-  }
-
   @media (max-width: 900px) {
-    .logs {
+    .explore {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .pane {
-      border-left: 0;
-      border-top: 1px solid var(--border);
+    .fieldlist {
+      display: none;
     }
 
     .line {
