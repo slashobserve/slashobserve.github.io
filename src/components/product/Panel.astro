@@ -1,17 +1,15 @@
 ---
 interface Props {
   title: string
-  datasource?: string
   class?: string
 }
 
-const { title, datasource, class: className } = Astro.props
+const { title, class: className } = Astro.props
 ---
 
 <div class:list={["panel", className]}>
   <div class="pt panel-head">
     <span class="panel-title">{title}</span>
-    {datasource && <span class="k panel-ds">{datasource}</span>}
     <span class="k panel-menu" aria-hidden="true">⋯</span>
   </div>
   <slot />
@@ -28,10 +26,6 @@ const { title, datasource, class: className } = Astro.props
     text-overflow: ellipsis;
     white-space: nowrap;
     font-weight: 600;
-  }
-
-  .panel-ds {
-    font-weight: 400;
   }
 
   .panel-menu {
