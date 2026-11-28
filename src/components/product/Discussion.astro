@@ -34,7 +34,6 @@ const send = '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>'
       <Mention /> can we confirm the errors are failed payment charges?
     </Message>
     <Message as="li" seq={1} author="agent" name="Observe Agent for admin" verb="replied" time="17:03">
-      Answered.
       <AnswerCard
         slot="after"
         answer="Yes. The checkout errors are failed payment charges: payment has returned Payment request failed. Invalid token. for about half of the charges since 16:43."
@@ -42,6 +41,13 @@ const send = '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>'
     </Message>
     <Message as="li" seq={2} author="person" initials="JP" tint={4} name="Jo Park" verb="commented" time="17:06">
       That matches paymentFailure set to 50% in the payment charge errors chart.
+    </Message>
+    <Message as="li" seq={3} author="person" initials="AD" tint={1} name="admin" verb="asked the agent" time="17:09">
+      <Mention /> is the cart service affected too?
+      <p slot="after" class="run-line k">
+        <span>Observe Agent is working on it · <span class="run-link">View the run</span></span>
+        <span class="stop">Stop</span>
+      </p>
     </Message>
   </ol>
   <div class="composer-wrap">
@@ -149,6 +155,31 @@ const send = '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>'
     margin: 0;
     padding: 4px 16px;
     list-style: none;
+  }
+
+  .run-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 12px;
+  }
+
+  .run-link {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .stop {
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    padding: 0 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--fg);
+    font-size: 11.5px;
+    font-weight: 500;
   }
 
   .composer-wrap {

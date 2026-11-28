@@ -14,6 +14,7 @@ interface Props {
 }
 
 const { as: Tag = "div", author, initials, tint, name, verb, time, framed = false, seq } = Astro.props
+const body = Astro.slots.has("default") ? (await Astro.slots.render("default")).trim() : ""
 ---
 
 <Tag class:list={["msg", framed && "framed"]} data-seq={seq} style={seq === undefined ? undefined : `--seq:${seq}`}>
@@ -23,7 +24,7 @@ const { as: Tag = "div", author, initials, tint, name, verb, time, framed = fals
       <span class="who"><b>{name}</b><span class="k">{verb}</span></span>
       <span class="k time">{time}</span>
     </div>
-    <p><slot /></p>
+    {body && <p set:html={body} />}
     <slot name="after" />
     <span class="actions"><span>Reply</span><span>Add to page</span></span>
   </div>

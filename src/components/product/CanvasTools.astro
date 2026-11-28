@@ -1,7 +1,7 @@
 ---
 interface Props {
-  active: "comment" | "ask"
-  hint: string
+  active: "select" | "comment" | "ask"
+  hint?: string
 }
 
 const { active, hint } = Astro.props
@@ -36,7 +36,7 @@ const tools = [
       ))
     }
   </span>
-  <span class="k tools-hint">{hint}</span>
+  {hint && <span class="k tools-hint">{hint}</span>}
 </div>
 
 <style>

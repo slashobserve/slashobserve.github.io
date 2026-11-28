@@ -32,6 +32,27 @@ const latency = [
 ---
 
 <div class="blocks" role="group" aria-label="Observation blocks">
+  <div class="finding">
+    <section class="summary" aria-label="Finding summary">
+      <p>
+        <b>payment</b><span class="k"> · Config or flag</span> - paymentFailure was set to 50%, so about half of the charges fail.
+      </p>
+      <dl>
+        <div class="row"><dt class="k">Started</dt><dd>Nov 6, 16:43 UTC</dd></div>
+        <div class="row"><dt class="k">Impact</dt><dd>Server errors on checkout rose from 0.1% to 2%.</dd></div>
+        <div class="row"><dt class="k">Confidence</dt><dd>high</dd></div>
+        <div class="row">
+          <dt class="k">Ruled out</dt>
+          <dd><ul><li>Traffic, which stayed flat</li></ul></dd>
+        </div>
+        <div class="row">
+          <dt class="k">Next steps</dt>
+          <dd><ul><li>Set paymentFailure back to 0%</li></ul></dd>
+        </div>
+      </dl>
+    </section>
+    <p class="k grounding">1 figure was not found in what the agent read: 0.1%</p>
+  </div>
   <TextBlock>
     The checkout errors carry <InlineCode>Payment request failed. Invalid token.</InlineCode>, and they start at 16:43,
     when paymentFailure was set to 50%.
@@ -70,6 +91,60 @@ const latency = [
 </div>
 
 <style>
+  .finding {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: -6px;
+  }
+
+  .summary {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--card);
+  }
+
+  .summary p,
+  .grounding {
+    margin: 0;
+  }
+
+  dl {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+  }
+
+  .row {
+    display: flex;
+    gap: 8px;
+  }
+
+  dt {
+    flex: none;
+    width: 80px;
+  }
+
+  dd {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 16px;
+  }
+
+  .grounding {
+    font-size: 12px;
+  }
+
   .blocks {
     display: flex;
     flex-direction: column;
