@@ -12,10 +12,11 @@ interface Asked {
 interface Props {
   chips: string[]
   asked?: Asked
+  create?: boolean
   class?: string
 }
 
-const { chips, asked, class: className } = Astro.props
+const { chips, asked, create = false, class: className } = Astro.props
 
 const icons = {
   close: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
@@ -42,7 +43,7 @@ const icons = {
               answer={asked.answer}
               change={asked.change}
               menu
-              create
+              create={create}
               note={asked.change && "A revision is visible to everyone who can see the dashboard."}
             />
           </div>
