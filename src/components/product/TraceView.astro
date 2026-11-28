@@ -80,6 +80,20 @@ const download = '<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 
             ))
           }
         </div>
+        <div class="minimap">
+          <span class="k overview">Whole trace, drag to zoom</span>
+          <span class="strip" role="img" aria-label="Overview of the whole trace">
+            {
+              SPANS.map(({ tone, width, offset }, index) => (
+                <span
+                  class="lane"
+                  aria-hidden="true"
+                  style={`--tone:var(--${tone});top:${(index * 34) / SPANS.length}px;left:${offset}%;width:${width}%`}
+                />
+              ))
+            }
+          </span>
+        </div>
         <div class="span-row ruler k">
           <span>Service and operation</span>
           <span class="ticks" aria-hidden="true">{[TICKS[0], TICKS[2], TICKS[4]].map((tick) => <span>{tick}</span>)}</span>
@@ -301,6 +315,35 @@ const download = '<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 
     border-top: 1px solid var(--border);
   }
 
+  .minimap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 44px;
+    gap: 8px;
+    align-items: center;
+    height: 40px;
+    padding: 0 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .overview {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .strip {
+    position: relative;
+    height: 34px;
+    overflow: hidden;
+  }
+
+  .lane {
+    position: absolute;
+    min-width: 1px;
+    height: 1px;
+    background: var(--tone);
+  }
+
   .ruler {
     font-size: 11px;
   }
@@ -429,11 +472,16 @@ const download = '<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 
   }
 
   @media (max-width: 480px) {
+    .minimap {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
     .span-row {
       grid-template-columns: minmax(0, 1fr) 40px;
     }
 
-    .track {
+    .track,
+    .ticks {
       display: none;
     }
   }
