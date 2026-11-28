@@ -1,4 +1,5 @@
 ---
+import InboxBell from "./InboxBell.astro"
 import Window from "./Window.astro"
 import { HOST } from "./screen-ids"
 
@@ -40,7 +41,8 @@ const plus = '<path d="M5 12h14"/><path d="M12 5v14"/>'
 
 <Window url={`${HOST}/datasources`} label="The datasources page with the Astronomy Shop datasources">
   <div class="datasources">
-    <div class="row head">
+    <div class="top-row"><InboxBell /></div>
+    <div class="head">
       <div class="intro">
         <span class="title">Datasources</span>
         <span class="k">
@@ -160,11 +162,17 @@ const plus = '<path d="M5 12h14"/><path d="M12 5v14"/>'
     line-height: 1.4;
   }
 
+  .top-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: -6px;
+  }
+
   .head {
-    flex-wrap: wrap;
-    justify-content: space-between;
+    display: flex;
+    flex-direction: column;
     align-items: flex-start;
-    gap: 8px 12px;
+    gap: 8px;
   }
 
   .intro {
