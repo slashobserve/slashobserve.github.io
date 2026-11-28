@@ -1,4 +1,5 @@
 ---
+import InboxBell from "./InboxBell.astro"
 import Mark from "./Mark.astro"
 
 type Author =
@@ -18,8 +19,10 @@ interface Item {
   selected?: boolean
 }
 
-const TABS = ["For you", "Everything", "Proposals", "Mentions"]
-const FILTERS = ["Open", "Unread", "Done"]
+const close = '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
+const chevron = '<path d="m6 9 6 6 6-6"/>'
+const check = '<path d="M20 6 9 17l-5-5"/>'
+const mailOpen = '<path d="M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0l8 6Z"/><path d="m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10"/>'
 
 const groups: { label: string; items: Item[] }[] = [
   {
@@ -68,97 +71,108 @@ const groups: { label: string; items: Item[] }[] = [
     ],
   },
 ]
-
-const selected = groups.flatMap(({ items }) => items).find((item) => item.selected)!
 ---
 
 <div class="inbox" role="group" aria-label="The inbox">
-  <div class="page">
-    <div class="page-head">
-      <span class="title">Inbox</span>
-      <span class="button">Mark all read</span>
-    </div>
-    <div class="split">
-      <div class="list">
-        <div class="tabs" aria-hidden="true">
-          {TABS.map((tab, index) => <span class:list={["tab", { on: index === 0 }]}>{tab}</span>)}
-        </div>
-        <div class="filters" aria-hidden="true">
-          {FILTERS.map((filter, index) => <span class:list={["filter", { on: index === 0 }]}>{filter}</span>)}
-          <span class="filter">Group by dashboard or observation</span>
-        </div>
-        {
-          groups.map(({ label, items }) => (
-            <section class="group">
-              <h3 class="group-label">{label}</h3>
-              <ul>
-                {items.map(({ author, actor, verb, object, reason, excerpt, time, unread, selected }) => (
-                  <li class:list={["row-item", { selected, unread }]}>
-                    <span class="unread-dot" aria-hidden="true" />
-                    {author.kind === "agent" ? (
-                      <Mark kind="agent" size={24} />
-                    ) : (
-                      <Mark kind={author.kind} initials={author.initials} tint={author.kind === "person" ? author.tint : undefined} size={24} />
-                    )}
-                    <span class="body">
-                      <span class="sentence">
-                        {actor} {verb} <b>{object}</b>
-                      </span>
-                      {excerpt && <span class="k excerpt">{excerpt}</span>}
-                      <span class="k meta">
-                        {reason && <span class="reason">{reason}</span>}
-                        {time}
-                      </span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))
-        }
-      </div>
-      <section class="detail" aria-label="Selected item">
-        <h3 class="detail-title">{selected.actor} {selected.verb} {selected.object}</h3>
-        <p class="k meta">
-          {selected.reason && <span class="reason">{selected.reason}</span>}
-          {selected.time}
-        </p>
-        {selected.excerpt && <p class="detail-text">{selected.excerpt}</p>}
-        <span class="actions">
-          <span class="button">Open</span>
-          <span class="ghost">Mark as read</span>
-          <span class="ghost">Mark done</span>
-        </span>
-      </section>
-    </div>
+  <div class="top">
+    <InboxBell count="2" open />
   </div>
+  <section class="panel" aria-label="Inbox">
+    <header class="head">
+      <h2 class="title">Inbox</h2>
+      <span class="controls">
+        <span class="button">Mark all read</span>
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={close} /></span>
+      </span>
+    </header>
+    <div class="toolbar" aria-hidden="true">
+      <span class="select">Everything<svg viewBox="0 0 24 24" set:html={chevron} /></span>
+      <span class="select">Open<svg viewBox="0 0 24 24" set:html={chevron} /></span>
+    </div>
+    <div class="list">
+      {
+        groups.map(({ label, items }) => (
+          <section class="group">
+            <h3 class="group-label">{label}</h3>
+            <ul>
+              {items.map(({ author, actor, verb, object, reason, excerpt, time, unread, selected }) => (
+                <li class:list={["row-item", { selected, unread }]}>
+                  <span class="unread-dot" aria-hidden="true" />
+                  {author.kind === "agent" ? (
+                    <Mark kind="agent" size={24} />
+                  ) : (
+                    <Mark kind={author.kind} initials={author.initials} tint={author.kind === "person" ? author.tint : undefined} size={24} />
+                  )}
+                  <span class="body">
+                    <span class="sentence">
+                      {actor} {verb} <b>{object}</b>
+                    </span>
+                    {excerpt && <span class="k excerpt">{excerpt}</span>}
+                    <span class="k meta">
+                      {reason && <span class="reason">{reason}</span>}
+                      {time}
+                    </span>
+                  </span>
+                  {selected && (
+                    <span class="row-actions" aria-hidden="true">
+                      <span class="icon"><svg viewBox="0 0 24 24" set:html={check} /></span>
+                      <span class="icon"><svg viewBox="0 0 24 24" set:html={mailOpen} /></span>
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </section>
 </div>
 
 <style>
   .inbox {
-    max-width: 760px;
-    margin: 0 auto;
-    min-width: 0;
-  }
-
-  .page {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
+    max-width: 420px;
+    margin: 0 auto;
+    min-width: 0;
     font-size: 13px;
   }
 
-  .page-head {
+  .top {
+    display: flex;
+    justify-content: flex-end;
+    padding-right: 4px;
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-radius: 10px;
+    background: var(--card);
+  }
+
+  .head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px;
+    padding: 12px 12px 10px 16px;
+    border-bottom: 1px solid var(--border);
   }
 
   .title {
-    font-size: 20px;
+    margin: 0;
+    font-size: 15px;
     font-weight: 600;
-    letter-spacing: -0.02em;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
   }
 
   .button {
@@ -173,64 +187,57 @@ const selected = groups.flatMap(({ items }) => items).find((item) => item.select
     white-space: nowrap;
   }
 
-  .split {
-    display: grid;
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-    align-items: start;
-    gap: 12px;
+  .icon {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    color: var(--mfg);
+  }
+
+  svg {
+    flex: none;
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .select {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 8px 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+
+  .select svg {
+    width: 14px;
+    height: 14px;
+    color: var(--mfg);
   }
 
   .list {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    min-width: 0;
-    padding: 12px;
-    border-radius: 10px;
-    background: var(--card);
-  }
-
-  .tabs {
-    display: flex;
-    gap: 4px;
-    border-bottom: 1px solid var(--border);
-    overflow-x: auto;
-  }
-
-  .tab {
-    padding: 6px 9px;
-    margin-bottom: -1px;
-    border-bottom: 2px solid transparent;
-    color: var(--mfg);
-    white-space: nowrap;
-  }
-
-  .tab.on {
-    border-bottom-color: var(--fg);
-    color: var(--fg);
-    font-weight: 500;
-  }
-
-  .filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    padding-top: 6px;
-  }
-
-  .filter {
-    display: inline-flex;
-    align-items: center;
-    height: 26px;
-    padding: 0 8px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 500;
-    white-space: nowrap;
-  }
-
-  .filter.on {
-    background: var(--muted);
+    padding: 0 8px 12px;
   }
 
   .group {
@@ -241,7 +248,7 @@ const selected = groups.flatMap(({ items }) => items).find((item) => item.select
 
   .group-label {
     margin: 0;
-    padding: 10px 10px 2px;
+    padding: 12px 10px 4px;
     color: var(--mfg);
     font-size: 12px;
     font-weight: 400;
@@ -257,6 +264,7 @@ const selected = groups.flatMap(({ items }) => items).find((item) => item.select
   }
 
   .row-item {
+    position: relative;
     display: flex;
     align-items: flex-start;
     gap: 10px;
@@ -268,6 +276,17 @@ const selected = groups.flatMap(({ items }) => items).find((item) => item.select
 
   .selected {
     background: var(--accent-container);
+  }
+
+  .selected .body {
+    padding-right: 56px;
+  }
+
+  .row-actions {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    display: flex;
   }
 
   .body {
@@ -326,52 +345,5 @@ const selected = groups.flatMap(({ items }) => items).find((item) => item.select
 
   .unread .unread-dot {
     background: var(--primary);
-  }
-
-  .detail {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 16px;
-    border-radius: 10px;
-    background: var(--card);
-  }
-
-  .detail-text {
-    margin: 0;
-    line-height: 1.5;
-  }
-
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px;
-  }
-
-  .ghost {
-    padding: 3px 8px;
-    font-size: 12.5px;
-    font-weight: 500;
-    white-space: nowrap;
-  }
-
-  .detail-title {
-    margin: 0;
-    font-size: 17px;
-    font-weight: 600;
-    line-height: 1.3;
-    letter-spacing: -0.01em;
-  }
-
-  @media (max-width: 900px) {
-    .split {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .detail {
-      display: none;
-    }
   }
 </style>

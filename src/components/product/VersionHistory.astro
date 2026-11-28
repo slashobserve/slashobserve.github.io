@@ -1,4 +1,5 @@
 ---
+import InboxBell from "./InboxBell.astro"
 import Mark from "./Mark.astro"
 import Window from "./Window.astro"
 import { DASHBOARD_ID, DASHBOARD_TITLE, HOST } from "./screen-ids"
@@ -30,11 +31,12 @@ const versions: { version: number; summary: string; author: string; agent?: bool
       <span class="k">← Back to dashboard</span>
       <span class="k" aria-hidden="true">/</span>
       <span class="title">Versions of {DASHBOARD_TITLE}</span>
+      <span class="bell"><InboxBell /></span>
     </div>
     <div class="scroll">
       <table class="tbl history">
         <thead>
-          <tr><th>Version</th><th>Summary</th><th>Author</th><th>Saved</th><th>Actions</th></tr>
+          <tr><th>Version</th><th>Summary</th><th>Author</th><th>Saved</th><th><span class="sr-only">Actions</span></th></tr>
         </thead>
         <tbody>
           {
@@ -103,6 +105,10 @@ const versions: { version: number; summary: string; author: string; agent?: bool
     gap: 8px;
     padding: 10px 14px;
     border-bottom: 1px solid var(--border);
+  }
+
+  .bell {
+    margin-left: auto;
   }
 
   .title {

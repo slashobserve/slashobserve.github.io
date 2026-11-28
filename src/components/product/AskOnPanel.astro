@@ -16,7 +16,7 @@ const chips = ["Error ratio by service", "Point at 22 Nov 16:44 UTC on the serie
 
 <div class="ask-on-panel" role="group" aria-label="A question asked about one point on a panel, answered beside it">
   <div class="canvas">
-    <Panel title="Error ratio by service" datasource="prom">
+    <Panel title="Error ratio by service">
       <TimeSeries
         viewBox="0 0 300 100"
         height="260px"
@@ -32,6 +32,7 @@ const chips = ["Error ratio by service", "Point at 22 Nov 16:44 UTC on the serie
   </div>
   <AskBox
     chips={chips}
+    create
     asked={{
       question: "Why did errors jump here?",
       answer:

@@ -1,4 +1,5 @@
 ---
+import InboxBell from "./InboxBell.astro"
 import Window from "./Window.astro"
 import { HOST } from "./screen-ids"
 
@@ -74,6 +75,7 @@ const filters = [
 ---
 
 <Window url={`${HOST}/dashboards?kind=imported`} {onStage} label="The imported dashboards that are not verified">
+  <div class="top-row"><InboxBell /></div>
   <div class="row title-row">
     <span class="title">Dashboards</span>
     <span class="row k checked">Last checked 34 min ago<span class="run">Run now</span></span>
@@ -139,6 +141,13 @@ const filters = [
 </Window>
 
 <style>
+  .top-row {
+    display: flex;
+    justify-content: flex-end;
+    padding: 8px 12px 0;
+    margin-bottom: -8px;
+  }
+
   .title-row {
     justify-content: space-between;
     flex-wrap: wrap;

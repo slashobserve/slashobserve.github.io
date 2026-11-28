@@ -1,4 +1,5 @@
 ---
+import InboxBell from "./InboxBell.astro"
 import LevelIcon, { type Level } from "./LevelIcon.astro"
 import LogVolume from "./LogVolume.astro"
 import Window from "./Window.astro"
@@ -62,7 +63,8 @@ const columns = [
 const levels = [
   { name: "Error", count: "87", tone: "crit" },
   { name: "Warning", count: "214", tone: "warn" },
-  { name: "Info", count: "903", tone: "s1" },
+  { name: "Info", count: "803", tone: "s1" },
+  { name: "Other", count: "100", tone: "other" },
 ] as const
 
 const bars = [
@@ -72,6 +74,15 @@ const bars = [
 
 const chevron = '<path d="m6 9 6 6 6-6"/>'
 const close = '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
+const bookmark = '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>'
+const clock = '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'
+const radio =
+  '<path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>'
+const dashboard =
+  '<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>'
+const notebook =
+  '<path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9.5 8h5"/><path d="M9.5 12H16"/><path d="M9.5 16H14"/>'
+const copy = '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>'
 ---
 
 <Window url={`${HOST}/logs/es?q=${QUERY}`} label="The logs page on an Elasticsearch datasource">
@@ -85,13 +96,17 @@ const close = '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
           <span class="lang">KQL</span>
         </span>
         <span class="row head-actions">
-          <span class="btn btn-sm">Last 1 hour</span>
-          <span class="btn btn-sm">Live tail</span>
+          <span class="btn btn-sm"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={clock} />Last 1 hour</span>
+          <span class="btn btn-sm"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={radio} />Live tail</span>
+          <span class="divider hide-sm" aria-hidden="true"></span>
           <span class="select hide-sm">Saved searches<svg viewBox="0 0 24 24" aria-hidden="true" set:html={chevron} /></span>
+          <span class="ghost hide-sm"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={bookmark} />Save search</span>
+          <span class="ghost hide-sm" role="img" aria-label="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={copy} /></span>
+          <InboxBell />
         </span>
       </div>
       <div class="part">
-        <span class="seg" aria-hidden="true"><span>Builder</span><span class="on">KQL</span><span>Ask</span></span>
+        <span class="seg" aria-hidden="true"><span>Builder</span><span class="on">KQL</span><span>Write a query</span></span>
         <div class="mono code"><span class="k">1</span><span>{QUERY}</span></div>
         <div class="row run">
           <span class="k">+ Add filter</span>
@@ -108,8 +123,8 @@ const close = '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
             <span class="k">1,204 hits in 0.2 s</span>
           </span>
           <span class="row hide-sm">
-            <span class="ghost">Add to dashboard</span>
-            <span class="btn btn-sm">Add to observation</span>
+            <span class="ghost"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={dashboard} />Add to dashboard</span>
+            <span class="btn btn-sm"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={notebook} />Add to observation</span>
           </span>
         </div>
         <div class="row options">
@@ -236,7 +251,16 @@ const close = '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
     font-size: 12px;
   }
 
+  .divider {
+    width: 1px;
+    height: 20px;
+    background: var(--border);
+  }
+
   .ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     padding: 3px 6px;
     font-weight: 500;
     white-space: nowrap;

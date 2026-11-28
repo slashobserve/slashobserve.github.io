@@ -3,10 +3,11 @@ interface Props {
   answer: string
   change?: string
   menu?: boolean
+  create?: boolean
   note?: string
 }
 
-const { answer, change, menu = false, note } = Astro.props
+const { answer, change, menu = false, create = false, note } = Astro.props
 
 const icons = {
   chevron: '<path d="m6 9 6 6 6-6"/>',
@@ -20,6 +21,7 @@ const icons = {
   <span class="row answer-actions">
     <span class="chip">1 evidence panel<svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.chevron} /></span>
     {change && <span class="revise">Revise the dashboard</span>}
+    {create && <span class="chip">Create observation</span>}
     {menu && <span class="ghost" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={icons.more} /></span>}
   </span>
   {note && <p class="k note">{note}</p>}

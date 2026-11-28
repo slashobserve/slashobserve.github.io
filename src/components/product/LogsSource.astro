@@ -1,4 +1,5 @@
 ---
+import InboxBell from "./InboxBell.astro"
 import LevelIcon, { type Level } from "./LevelIcon.astro"
 import LogVolume from "./LogVolume.astro"
 import Window from "./Window.astro"
@@ -27,10 +28,18 @@ const lines: LogLine[] = [
   { time: "16:46:09.102", level: "Info", text: '[PlaceOrder] user_id="c8e1f3a5-47d2-4b90-a6e3-5d1c9f07b284" user_currency="EUR"' },
 ]
 
+const clock = '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'
+const radio =
+  '<path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>'
+const chevron = '<path d="m6 9 6 6 6-6"/>'
+const bookmark = '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>'
+const copy = '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>'
+
 const levels = [
   { name: "Error", count: "87", tone: "crit" },
   { name: "Warning", count: "214", tone: "warn" },
-  { name: "Info", count: "903", tone: "s1" },
+  { name: "Info", count: "803", tone: "s1" },
+  { name: "Other", count: "100", tone: "other" },
 ] as const
 
 const bars = [14, 16, 15, 17, 16, 18, 17, 16, 19, 18, 17, 20, 19, 18, 22, 21, 19, 20, 18, 21, 20, 19, 22, 21]
@@ -46,12 +55,16 @@ const bars = [14, 16, 15, 17, 16, 18, 17, 16, 19, 18, 17, 20, 19, 18, 22, 21, 19
         <span class="lang">SQL</span>
       </span>
       <span class="controls">
-        <span class="pick">Last 1 hour</span>
-        <span class="pick">Live tail</span>
+        <span class="pick"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={clock} />Last 1 hour</span>
+        <span class="pick"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={radio} />Live tail</span>
+        <span class="pick saved">Saved searches<svg viewBox="0 0 24 24" aria-hidden="true" set:html={chevron} /></span>
+        <span class="ghost"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={bookmark} />Save search</span>
+        <span class="ghost" role="img" aria-label="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={copy} /></span>
+        <InboxBell />
       </span>
     </div>
     <div class="part">
-      <span class="seg" aria-hidden="true"><span class="on">SQL</span><span>Ask</span></span>
+      <span class="seg" aria-hidden="true"><span class="on">SQL</span><span>Write a query</span></span>
       <div class="query mono">
         {
           QUERY.map((line, index) => (
@@ -161,6 +174,7 @@ const bars = [14, 16, 15, 17, 16, 18, 17, 16, 19, 18, 17, 20, 19, 18, 22, 21, 19
   .controls,
   .actions {
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
     gap: 6px;
     min-width: 0;
@@ -184,6 +198,17 @@ const bars = [14, 16, 15, 17, 16, 18, 17, 16, 19, 18, 17, 20, 19, 18, 22, 21, 19
     background: var(--card);
     color: var(--fg);
     font-weight: 500;
+  }
+
+  .head svg {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   .pick,
@@ -211,6 +236,9 @@ const bars = [14, 16, 15, 17, 16, 18, 17, 16, 19, 18, 17, 20, 19, 18, 22, 21, 19
   }
 
   .ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     padding: 3px 6px;
     font-weight: 500;
     white-space: nowrap;

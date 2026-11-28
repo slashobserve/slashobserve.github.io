@@ -33,7 +33,7 @@ const askChips = ["Server errors", "Value", "2.1%", "last hour"]
     {
       mode === "comment" ? (
         <>
-          <Panel title="Requests per second by service" datasource="prom">
+          <Panel title="Requests per second by service">
             <TimeSeries
               viewBox="0 0 300 80"
               height="150px"
@@ -58,10 +58,10 @@ const askChips = ["Server errors", "Value", "2.1%", "last hour"]
       ) : (
         <>
           <div class="stats">
-            <Panel title="Requests per second" datasource="prom">
+            <Panel title="Requests per second">
               <span class="pv">412<span class="k unit"> req/s</span></span>
             </Panel>
-            <Panel title="Server errors" datasource="prom">
+            <Panel title="Server errors">
               <span class="pv fg-crit">
                 <span class="value-mark">2.1<span class="unit"> %</span></span>
               </span>

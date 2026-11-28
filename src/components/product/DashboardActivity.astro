@@ -1,5 +1,6 @@
 ---
 import AnswerCard from "./AnswerCard.astro"
+import InboxBell from "./InboxBell.astro"
 import Mark from "./Mark.astro"
 import Mention from "./Mention.astro"
 import Panel from "./Panel.astro"
@@ -21,6 +22,7 @@ const icons = {
   share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/>',
   activity: '<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/>',
   chevron: '<path d="m6 9 6 6 6-6"/>',
+  pin: '<path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>',
   close: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
   mention: '<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>',
   send: '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
@@ -43,24 +45,27 @@ const icons = {
         <span class="control"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.plus} />Add annotation</span>
         <span class="control"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.clock} />Last 1 hour</span>
         <span class="control icon"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.refresh} /></span>
-        <span class="control"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.timer} />1m</span>
+        <span class="select">Browser time<svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.chevron} /></span>
+        <span class="select"><svg class="timer" viewBox="0 0 24 24" aria-hidden="true" set:html={icons.timer} />Off<svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.chevron} /></span>
         <span class="ghost"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.more} /></span>
+        <span class="ghost"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.pin} /></span>
         <span class="ghost"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.share} />Share</span>
         <span class="ghost pressed"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.activity} /></span>
+        <InboxBell count="2" />
       </span>
     </div>
     <div class="body">
       <div class="main">
         <div class="stats">
-          <Panel title="Requests per second" datasource="prom">
+          <Panel title="Requests per second">
             <span class="pv">412<span class="k unit"> req/s</span></span>
           </Panel>
-          <Panel title="Server errors" datasource="prom">
+          <Panel title="Server errors">
             <span class="pv fg-crit">2.1<span class="unit"> %</span><span class="state">Critical</span></span>
           </Panel>
         </div>
         <span class="row-head"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.chevron} />Is traffic healthy?</span>
-        <Panel title="Requests per second by service" datasource="prom">
+        <Panel title="Requests per second by service">
           <TimeSeries
             viewBox="0 0 300 80"
             height="96px"
@@ -97,6 +102,7 @@ const icons = {
                 </span>
                 <span class="k see">See changes</span>
               </div>
+              <span class="k details">Details</span>
             </div>
           </li>
           <li class="day k">Today</li>
@@ -113,11 +119,11 @@ const icons = {
                 <Mark kind="agent" size={20} />
                 <div class="content">
                   <p class="line"><span class="who">Observe Agent for admin</span><span class="k when">09:13</span></p>
-                  <p class="text">Answered.</p>
                   <p class="k run-link">View the run</p>
                   <AnswerCard
                     answer="The checkout errors are failed payment charges: payment has returned Payment request failed. Invalid token. for about half of the charges since 16:43."
                     change="Add a panel of payment charge errors by service."
+                    create
                   />
                 </div>
               </div>
@@ -228,6 +234,11 @@ const icons = {
     width: 11px;
     height: 11px;
     color: var(--mfg);
+  }
+
+  .select svg.timer {
+    width: 13px;
+    height: 13px;
   }
 
   .ghost {
@@ -397,6 +408,10 @@ const icons = {
   .text {
     font-size: 12.5px;
     line-height: 1.5;
+  }
+
+  .details {
+    font-size: 11.5px;
   }
 
   .meta {

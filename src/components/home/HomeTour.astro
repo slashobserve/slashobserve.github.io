@@ -22,7 +22,7 @@ const stops: TourStopContent[] = [
     id: "inbox",
     place: "Inbox",
     title: "Start from what needs you.",
-    text: "The Inbox keeps what asks something of you in one list: a proposal to merge, a block to keep, a mention, a reply, a failed run, a repair the agent saved or a request for comment access. Each item shows why it is there and can be marked done, and the unread count follows you across browsers.",
+    text: "The bell at the top right of any page opens the Inbox as a panel, with the unread count on it. It keeps what asks something of you in one list: a proposal to merge, a block to keep, a mention, a reply, a failed run, a repair the agent saved or a request for comment access. Each item shows why it is there and can be marked done, and the unread count follows you across browsers.",
     links: [],
   },
   {
@@ -59,7 +59,7 @@ const stops: TourStopContent[] = [
 ]
 ---
 
-<Tour eyebrow="In the app" title={tourTitle(stops.length)} lead="Each one is a place in the app's sidebar." tabsLabel="In the app" stops={stops}>
+<Tour eyebrow="In the app" title={tourTitle(stops.length)} lead="Each one is a place in the app." tabsLabel="In the app" stops={stops}>
   <Stage slot="inbox"><InboxScreen /></Stage>
   <Stage slot="observations">
     <div class="pair pair-top">

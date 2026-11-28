@@ -27,7 +27,7 @@ const thumbnails = [
 
 const copy = '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>'
 const history = '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>'
-const close = '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
+const file = '<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 12v6"/><path d="m7 15 3-3 3 3"/>'
 const arrow = '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>'
 ---
 
@@ -83,7 +83,11 @@ const arrow = '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>'
       </div>
     </div>
     <div class="composer">
-      <span class="chip context">{DASHBOARD_TITLE}<svg viewBox="0 0 24 24" aria-hidden="true" set:html={close} /></span>
+      <span class="row chips">
+        <span class="chip context">{DASHBOARD_TITLE}</span>
+        <span class="chip k context">To: Observe Agent</span>
+        <span class="chip k context">Visible to: only you</span>
+      </span>
       <span class="k">Ask about {DASHBOARD_TITLE}</span>
       <span class="k hint hide-sm">Enter sends. Shift+Enter adds a new line. Up arrow recalls an earlier prompt. Type a slash for commands.</span>
       <span class="row composer-foot">
@@ -91,7 +95,10 @@ const arrow = '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>'
           {["ch", "jaeger", "loki", "prom", "tempo"].map((uid) => <span class="row"><span class="dot tone-ok" />{uid}</span>)}
           <span class="hide-sm">claude-haiku-5-5, medium effort</span>
         </span>
-        <span class="send" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={arrow} /></span>
+        <span class="row">
+          <span class="row k import hide-sm"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={file} />Import from Grafana</span>
+          <span class="send" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={arrow} /></span>
+        </span>
       </span>
     </div>
     <span class="k footnote">The dashboard changes only when you choose Revise the dashboard on an answer.</span>
@@ -284,9 +291,19 @@ const arrow = '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>'
     font-size: 10.5px;
   }
 
-  .context svg {
-    width: 10px;
-    height: 10px;
+  .chips {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .import {
+    gap: 4px;
+    font-size: 10.5px;
+  }
+
+  .import svg {
+    width: 11px;
+    height: 11px;
   }
 
   .hint {
