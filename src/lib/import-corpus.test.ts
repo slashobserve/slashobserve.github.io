@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { cleanImportPercent, type CorpusEntry } from "./import-corpus"
+import { cleanImportPercent, panelImportPercent, panelTotals, type CorpusEntry } from "./import-corpus"
 
 function dashboard(source: string, file: string, partial = 0, placeholders = 0): CorpusEntry {
   return { source, file, title: file, panels: 10, imported: 10 - partial - placeholders, partial, placeholders }
@@ -29,5 +29,17 @@ describe("cleanImportPercent", () => {
     ],
   ])("%s", (_, entries, expected) => {
     expect(cleanImportPercent(entries)).toBe(expected)
+  })
+})
+
+describe("panelImportPercent", () => {
+  test("is null without public panels", () => {
+    expect(panelImportPercent([dashboard("slashobserve", "demo.json")])).toBeNull()
+  })
+
+  test("counts imported panels over all public panels, rounded down", () => {
+    const entries = [dashboard("rfmoz", "a.json"), dashboard("dotdc", "b.json", 0, 3), rejected("rfmoz", "c.json")]
+    expect(panelTotals(entries)).toEqual({ panels: 20, imported: 17, dashboards: 2 })
+    expect(panelImportPercent(entries)).toBe(85)
   })
 })

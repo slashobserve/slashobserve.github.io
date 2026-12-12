@@ -33,3 +33,21 @@ export function readImportCorpus(): CorpusEntry[] {
   }
   return JSON.parse(readFileSync(path, "utf8")).entries
 }
+
+export function panelTotals(entries: readonly CorpusEntry[]): { panels: number; imported: number; dashboards: number } {
+  let panels = 0
+  let imported = 0
+  let dashboards = 0
+  for (const entry of entries) {
+    if (entry.source === OWN_SOURCE || "inputError" in entry) continue
+    panels += entry.panels
+    imported += entry.imported
+    dashboards += 1
+  }
+  return { panels, imported, dashboards }
+}
+
+export function panelImportPercent(entries: readonly CorpusEntry[]): number | null {
+  const { panels, imported } = panelTotals(entries)
+  return panels === 0 ? null : percentDown(imported, panels)
+}

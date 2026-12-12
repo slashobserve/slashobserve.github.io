@@ -1,0 +1,30 @@
+---
+interface Line {
+  d: string
+  tone: "accent" | "series" | "dim"
+}
+
+interface Props {
+  lines: Line[]
+  height: number
+  width?: number
+  grid?: number
+  threshold?: number
+  band?: [number, number]
+  point?: [number, number]
+  label: string
+}
+
+const { lines, height, width = 600, grid = 4, threshold, band, point, label } = Astro.props
+const gridYs = Array.from({ length: grid }, (_, i) => 4 + ((height - 8) * i) / (grid - 1))
+---
+
+<svg class="chart" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" style={`height: ${height}px`} role="img" aria-label={label}>
+  {gridYs.map((y) => <line x1="0" x2={width} y1={y} y2={y} class="c-grid" />)}
+  {band && <rect x={band[0] * width} y="0" width={(band[1] - band[0]) * width} height={height} class="c-band" />}
+  {band && <line x1={band[0] * width} x2={band[0] * width} y1="0" y2={height} class="c-band-edge" />}
+  {threshold !== undefined && <line x1="0" x2={width} y1={threshold} y2={threshold} class="c-threshold" />}
+  {lines.map((line) => <path d={line.d} class:list={["c-line", `c-${line.tone}`]} />)}
+  {point && <circle cx={point[0]} cy={point[1]} r="4" class="c-point" />}
+  {point && <circle cx={point[0]} cy={point[1]} r="9" class="c-point-ring" />}
+</svg>

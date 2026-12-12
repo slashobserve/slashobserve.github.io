@@ -1,0 +1,28 @@
+---
+import Glyph from "../site/Glyph.astro"
+
+interface Props {
+  id: string
+  num: string
+  facts: string[]
+  flip?: boolean
+}
+
+const { id, num, facts, flip = false } = Astro.props
+---
+
+<section class="sec" id={id}>
+  <div class="wrap">
+    <div class:list={["chap", { flip }]}>
+      <div class="chap-t">
+        <span class="num">{num}<i></i></span>
+        <h2 class="h2"><slot name="title" /></h2>
+        <p class="body"><slot name="body" /></p>
+        <div class="facts">
+          {facts.map((fact) => <div><Glyph name="check" size={15} stroke={2.2} /><span>{fact}</span></div>)}
+        </div>
+      </div>
+      <div data-rise><slot /></div>
+    </div>
+  </div>
+</section>

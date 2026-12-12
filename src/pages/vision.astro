@@ -1,0 +1,52 @@
+---
+import Ridge from "../components/site/Ridge.astro"
+import Glyph from "../components/site/Glyph.astro"
+import MarketingLayout from "../layouts/MarketingLayout.astro"
+import { getDocLinks } from "../lib/get-doc-links"
+import { getStartedHref, GITHUB_URL } from "../lib/site-nav"
+
+const getStarted = getStartedHref(await getDocLinks())
+
+const beliefs: [string, string][] = [
+  ["Answers need receipts.", "An answer without the query behind it is an opinion. Every claim links to the data it came from."],
+  ["Say what you didn't check.", "The most useful sentence in an incident is often \"I haven't looked at the traces yet.\" Our agents say it every time."],
+  ["Agents are teammates, not features.", "They have names, owners, budgets and a history. You can read their work like a colleague's, and switch them off like a service."],
+  ["Your data stays yours.", "It runs in your network, reads the stores you already have, and talks to the model you choose."],
+  ["Learning compounds.", "Today's finding should be where tomorrow's incident starts. What you learn lives on pages that outlast the chat."],
+]
+---
+
+<MarketingLayout
+  title="Vision | SlashObserve"
+  description="Observability is a team sport, and now the team includes agents. Why we are building a workspace where questions, queries, people and agents share one record."
+>
+  <section class="hero vis-hero">
+    <div class="ridge vis-ridge"><Ridge seed={33} height={300} rows={14} hot={9} hotX={0.84} amp={0.6} /></div>
+    <div class="narrow vis-head">
+      <span class="eyebrow">Vision</span>
+      <h1 class="h1 h1-vis">Observability is a team sport. <span class="m3">Now the team includes agents.</span></h1>
+    </div>
+  </section>
+  <section class="vis">
+    <div class="narrow vis-body">
+      <p class="vis-lead">Every team that runs software has the same night. Something is wrong in production, and five people open five tools.</p>
+      <p>One person reads dashboards someone built two years ago. Another greps logs. Someone pastes a trace link into a chat that scrolls away by morning. An agent, if there is one, answers in a private window nobody else can see, and its queries vanish with the session.</p>
+      <p>The tools we use were built for one person looking at one screen. Observability became something you consume alone, then summarise for everyone else.</p>
+      <h2 class="h3">Agents change who is in the room.</h2>
+      <p>Agents can now read metrics, logs and traces faster than any of us. They can be wrong, and they can be confidently wrong. That is fine for a draft and dangerous for production, unless their work is out in the open: what they queried, what they checked, what they skipped, and who asked.</p>
+      <p>So we are building a workspace, not a chat box and not a dashboard tool. A place where a question, the queries behind its answer, the people who argue about it and the agents who help all share one record.</p>
+      <h2 class="h3">What we believe.</h2>
+      <ol class="beliefs">
+        {beliefs.map(([title, body], i) => <li><span class="mono acc">{String(i + 1).padStart(2, "0")}</span><div><b>{title}</b><p>{body}</p></div></li>)}
+      </ol>
+      <h2 class="h3">Where we are.</h2>
+      <p>SlashObserve is open source and before 1.0. It reads Prometheus, ClickHouse, Loki, Tempo, Jaeger, Elasticsearch and OpenSearch, imports Grafana dashboards, and ships with Observer, an agent that answers with receipts. We release often and write down every change.</p>
+      <p>If this is the tool you wished you had at 3 a.m., run it, break it and tell us. The issues are open.</p>
+      <div class="row vis-cta">
+        {getStarted && <a class="btn pri" href={getStarted}>Get started</a>}
+        <a class="btn" href={GITHUB_URL}><Glyph name="gh" />Star on GitHub</a>
+      </div>
+      <p class="m3 vis-sign">The SlashObserve team</p>
+    </div>
+  </section>
+</MarketingLayout>

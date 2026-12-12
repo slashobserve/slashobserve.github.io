@@ -9,23 +9,13 @@ const fileStart = head.lastIndexOf("/") + 1
 ---
 
 <div class="cmd command" data-command={command}>
-  <span class="prompt" aria-hidden="true">$</span>
+  <b aria-hidden="true">$</b>
   <span class="text" title={command}>{head.slice(0, fileStart)}<wbr />{head.slice(fileStart)}{piped.map((segment) => <span class="piped"> | {segment}</span>)}</span>
   <button type="button" class="copy" hidden>Copy</button>
   <span class="sr-only status" role="status"></span>
 </div>
 
 <style>
-  .command {
-    height: auto;
-    min-height: 40px;
-    text-align: left;
-  }
-
-  .prompt {
-    color: var(--mfg);
-  }
-
   .text {
     flex: 1;
     min-width: 0;
@@ -33,15 +23,13 @@ const fileStart = head.lastIndexOf("/") + 1
     text-overflow: ellipsis;
   }
 
-  .copy:hover {
-    background: var(--muted);
-  }
-
   @media (max-width: 900px) {
     .command {
-      min-height: 44px;
-      padding: 6px 6px 6px 14px;
-      font-size: 12px;
+      height: auto;
+      min-height: 48px;
+      padding: 8px 6px 8px 16px;
+      border-radius: 16px;
+      font-size: 12.5px;
       line-height: 1.6;
     }
 

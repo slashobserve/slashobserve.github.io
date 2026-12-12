@@ -8,8 +8,8 @@ interface Props {
 const { group } = Astro.props
 ---
 
-<nav aria-label={group.title}>
-  <span class="label">{group.title}</span>
+<nav aria-label={group.title} class="lg">
+  <span class="eyebrow">{group.title}</span>
   {
     group.links.map((link) => (
       <a href={link.href} rel={link.href.startsWith("https://") ? "noopener" : undefined}>
@@ -20,17 +20,22 @@ const { group } = Astro.props
 </nav>
 
 <style>
-  .label {
-    display: block;
-    margin-bottom: 8px;
+  .lg {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .eyebrow {
+    margin-bottom: 10px;
   }
 
   a {
-    display: block;
-    padding: 3px 0;
-    font-size: 13px;
-    color: var(--mfg);
-    text-decoration: none;
+    display: flex;
+    align-items: center;
+    min-height: 34px;
+    font-size: 15px;
+    color: var(--sfg);
   }
 
   a:hover {
@@ -39,11 +44,7 @@ const { group } = Astro.props
 
   @media (max-width: 900px) {
     a {
-      display: flex;
-      align-items: center;
       min-height: 44px;
-      padding: 0;
-      font-size: 14px;
     }
   }
 </style>

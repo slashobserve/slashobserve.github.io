@@ -1,15 +1,14 @@
 ---
 import GitHubIcon from "@/components/site/GitHubIcon.astro"
 import PreReleaseTag from "@/components/site/PreReleaseTag.astro"
-import ThemeToggle from "@/components/site/ThemeToggle.astro"
 import Wordmark from "@/components/site/Wordmark.astro"
 import SearchTrigger from "@/components/ui/search/SearchTrigger.astro"
 import { getDocLinks } from "@/lib/get-doc-links"
-import { docsHomeHref, GITHUB_URL, isCurrentPage, PRODUCT_LINKS } from "@/lib/site-nav"
+import { docsHomeHref, GITHUB_URL, headerNav, isCurrentPage } from "@/lib/site-nav"
 
 const links = await getDocLinks()
 const docsHref = docsHomeHref(links)
-const siteNav = PRODUCT_LINKS
+const siteNav = headerNav(links).filter((item) => item.label !== "Docs")
 const currentFor = (href: string) => (isCurrentPage(href, Astro.url.pathname) ? "page" : undefined)
 ---
 
@@ -46,9 +45,6 @@ const currentFor = (href: string) => (isCurrentPage(href, Astro.url.pathname) ? 
         <GitHubIcon size={15} />GitHub
       </a>
     </nav>
-    <div class="theme">
-      <ThemeToggle bordered />
-    </div>
     <button type="button" class="docs-icon-btn menu-btn" data-menu-btn aria-label="Open navigation">
       <svg
         viewBox="0 0 24 24"
@@ -132,10 +128,6 @@ const currentFor = (href: string) => (isCurrentPage(href, Astro.url.pathname) ? 
     display: none;
   }
 
-  .theme {
-    display: flex;
-  }
-
   .navlink {
     display: inline-flex;
     align-items: center;
@@ -180,10 +172,6 @@ const currentFor = (href: string) => (isCurrentPage(href, Astro.url.pathname) ? 
       align-items: center;
       gap: 2px;
       margin-left: auto;
-    }
-
-    .theme {
-      margin-left: 12px;
     }
 
     .menu-btn {

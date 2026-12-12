@@ -1,0 +1,46 @@
+---
+import { ridgeLines } from "../../lib/ridge"
+
+interface Props {
+  seed: number
+  height: number
+  rows: number
+  hot: number
+  hotX: number
+  amp?: number
+  width?: number
+}
+
+const { seed, height, rows, hot, hotX, amp = 1, width = 1440 } = Astro.props
+const lines = ridgeLines({ seed, width, height, rows, hot, hotX, amp })
+const fadeY = `ry${seed}`
+const fadeX = `rx${seed}`
+---
+
+<svg class="ridge-svg" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id={fadeY} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="fade-solid" />
+      <stop offset=".35" class="fade-clear" />
+      <stop offset=".8" class="fade-clear" />
+      <stop offset="1" class="fade-solid" />
+    </linearGradient>
+    <linearGradient id={fadeX} x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" class="fade-solid" />
+      <stop offset=".18" class="fade-clear" />
+      <stop offset=".82" class="fade-clear" />
+      <stop offset="1" class="fade-solid" />
+    </linearGradient>
+  </defs>
+  {
+    lines.map((line, i) => (
+      <>
+        <path d={line.fill} class="r-fill" />
+        {line.hot && <path d={line.d} class="r-glow" />}
+        <path d={line.d} class:list={["r-line", { "r-hot": line.hot, "r-dim": !line.hot && i % 3 === 0 }]} pathLength={line.hot ? 1 : undefined} />
+      </>
+    ))
+  }
+  <rect width={width} height={height} fill={`url(#${fadeY})`} />
+  <rect width={width} height={height} fill={`url(#${fadeX})`} />
+</svg>

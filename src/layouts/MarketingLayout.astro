@@ -1,12 +1,11 @@
 ---
-import "@fontsource-variable/geist"
-import "@fontsource-variable/geist-mono"
+import "@fontsource-variable/inter"
+import "@fontsource-variable/inter-tight"
+import "@fontsource-variable/jetbrains-mono"
 import "../styles/tokens.css"
-import "../styles/marketing.css"
-import "../styles/motion.css"
+import "../styles/site.css"
 import SiteFooter from "../components/site/SiteFooter.astro"
 import SiteHeader from "../components/site/SiteHeader.astro"
-import ThemeScript from "../components/site/ThemeScript.astro"
 import { getDocLinks } from "../lib/get-doc-links"
 import { CARD_HEIGHT, CARD_WIDTH, cardFor, cardImagePath } from "../lib/og/cards"
 
@@ -23,11 +22,13 @@ const card = cardFor(Astro.url.pathname)
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0c0a" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
@@ -46,38 +47,33 @@ const card = cardFor(Astro.url.pathname)
     )}
     {canonical && <link rel="canonical" href={pageUrl} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <ThemeScript />
     <slot name="head" />
   </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <div class="site">
-      <SiteHeader links={links} />
-      <main id="main">
-        <slot />
-      </main>
-      <SiteFooter links={links} />
-    </div>
+  <body class="sx">
+    <a class="skip" href="#main">Skip to content</a>
+    <SiteHeader links={links} />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter links={links} />
+    <script>
+      const targets = document.querySelectorAll<HTMLElement>("[data-rise]")
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in")
+                io.unobserve(entry.target)
+              }
+            }
+          },
+          { rootMargin: "0px 0px -10% 0px" },
+        )
+        targets.forEach((el) => io.observe(el))
+      } else {
+        targets.forEach((el) => el.classList.add("in"))
+      }
+    </script>
   </body>
 </html>
-
-<style>
-  .skip-link {
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    z-index: 40;
-    padding: 8px 14px;
-    border-radius: 8px;
-    background: var(--primary);
-    color: var(--pfg);
-    font-size: 14px;
-    font-weight: 500;
-    text-decoration: none;
-    transform: translateY(-200%);
-  }
-
-  .skip-link:focus-visible {
-    transform: none;
-  }
-</style>

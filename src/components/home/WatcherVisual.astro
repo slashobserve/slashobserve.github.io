@@ -1,0 +1,27 @@
+---
+import Glyph from "../site/Glyph.astro"
+import Mark from "../site/Mark.astro"
+---
+
+<div class="stage">
+  <div class="col" style="gap: 14px; max-width: 560px; margin: 0 auto">
+    <div class="card">
+      <div class="card-h"><Mark kind="agent" size={22} /><b style="font-weight: 500">Checkout watcher</b><span class="tag acc">on</span><span class="sp row m3" style="gap: 14px"><Glyph name="pause" size={14} /><Glyph name="play" size={14} /></span></div>
+      <div class="card-b col" style="gap: 10px">
+        <span class="eyebrow" style="font-size: 11px">Wakes on</span>
+        <div class="row" style="font-size: 14px"><Glyph name="bolt" size={15} /><span>Any deploy to <span class="ent">payment</span> or <span class="ent">checkout</span></span></div>
+        <div class="row" style="font-size: 14px"><Glyph name="pulse" size={15} /><span>checkout 5xx above 2% for 5 min</span></div>
+        <div class="row" style="font-size: 14px"><Glyph name="clock" size={15} /><span>Weekdays at 09:00</span></div>
+      </div>
+      <div class="ln"><span class="m3" style="font-size: 12.5px">Reads prometheus, loki, jaeger · tells Priya, Arjun · up to $2 a run</span></div>
+    </div>
+    <div class="msg">
+      <Mark kind="agent" />
+      <div>
+        <div class="who"><b>Checkout watcher</b><span class="mono" style="font-size: 11.5px">rule trigger · 14:21</span></div>
+        Woke on <span class="ent"><Glyph name="pulse" size={13} />checkout 5xx above 2%</span> at 3.4%, the 3rd time this week.
+        <div class="digest"><div class="k"><span class="live"></span>investigation · step 3 of about 8</div><div class="t">Reading payment traces from 14:10 to 14:21</div></div>
+      </div>
+    </div>
+  </div>
+</div>

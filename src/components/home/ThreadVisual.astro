@@ -1,0 +1,30 @@
+---
+import Glyph from "../site/Glyph.astro"
+import Mark from "../site/Mark.astro"
+
+const steps: [string, string][] = [
+  ["Read 412 checkout traces", "jaeger"],
+  ["Grouped errors by downstream service", "loki"],
+  ["Matched the deploy at 13:40", "annotations"],
+]
+---
+
+<div class="stage grid-bg">
+  <div class="card" style="max-width: 560px; margin: 0 auto">
+    <div class="card-h"><Glyph name="thread" size={15} /><b style="font-weight: 500">Why did checkout 5xx jump at 13:40?</b><span class="sp tag acc">finding</span></div>
+    <div class="card-b col" style="gap: 14px">
+      <div class="msg">
+        <Mark kind="observer" />
+        <div>
+          <div class="who"><b>Observer</b><span class="mono" style="font-size: 11.5px">investigation · 2 min 10 s</span></div>
+          <b style="font-weight: 600">payment timed out after its 13:40 deploy; checkout 5xx followed.</b>
+          <div class="m2" style="margin-top: 6px; font-size: 14px">Payment client timeouts began at 13:42<span class="cite">1</span>; 91% of failing checkout traces end in payment<span class="cite">2</span>. Rolled back at 13:58<span class="cite">3</span>.</div>
+        </div>
+      </div>
+      <div style="border-top: 1px solid var(--border); padding-top: 14px; gap: 8px" class="col">
+        {steps.map(([step, store]) => <div class="step"><span class="tick"><Glyph name="check" size={14} stroke={2.4} /></span><div>{step} <span class="m3 mono" style="font-size: 11.5px">{store}</span></div></div>)}
+      </div>
+      <div class="msg"><Mark kind="p3" text="AR" /><div><div class="who"><b>Arjun</b>14:18</div>Good catch. Adding a canary step to the payment deploy.</div></div>
+    </div>
+  </div>
+</div>

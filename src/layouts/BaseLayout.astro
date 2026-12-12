@@ -1,12 +1,12 @@
 ---
-import "@fontsource-variable/geist";
-import "@fontsource-variable/geist-mono";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/inter-tight";
+import "@fontsource-variable/jetbrains-mono";
 import "../styles/globals.css";
 import "../styles/prose.css";
 import { ClientRouter } from "astro:transitions";
 import AgentDirective from "@/components/AgentDirective.astro";
 import { SearchDialog } from "@/components/ui/search";
-import ThemeScript from "../components/site/ThemeScript.astro";
 import { CARD_HEIGHT, CARD_WIDTH } from "../lib/og/cards";
 import { docCard } from "../lib/og/doc-cards";
 
@@ -41,12 +41,12 @@ const structuredData = JSON.stringify({
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <ThemeScript />
+    <meta name="color-scheme" content="dark" />
 
     <title>{fullTitle}</title>
     <meta name="generator" content={Astro.generator} />

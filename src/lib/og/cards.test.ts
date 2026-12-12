@@ -5,19 +5,15 @@ import { SOCIAL_CARDS, cardFor, cardImagePath } from "./cards"
 describe("cardFor", () => {
   test.each([
     ["/", "home"],
-    ["/observations/", "observations"],
-    ["/dashboards/", "dashboards"],
-    ["/agents/", "agents"],
-    ["/agents", "agents"],
     ["/migrate/", "migrate"],
     ["/migrate", "migrate"],
-    ["/signals/", "signals"],
+    ["/vision/", "vision"],
     ["/docs/", "docs"],
   ])("finds the card for %s", (pathname, id) => {
     expect(cardFor(pathname)?.id).toBe(id)
   })
 
-  test.each(["/build/", "/features/", "/404.html", "/docs/self-hosting/", "/migrate/extra/"])("returns null for %s", (pathname) => {
+  test.each(["/build/", "/features/", "/agents/", "/observations/", "/404.html", "/docs/self-hosting/", "/migrate/extra/"])("returns null for %s", (pathname) => {
     expect(cardFor(pathname)).toBeNull()
   })
 })

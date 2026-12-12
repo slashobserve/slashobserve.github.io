@@ -10,7 +10,15 @@ import { promql } from "./src/lib/shiki/promql"
 export default defineConfig({
   site: "https://slashobserve.com",
   trailingSlash: "always",
-  redirects: { "/build": "/dashboards/", "/features": "/dashboards/", "/grafana": "/migrate/" },
+  redirects: {
+    "/build": "/",
+    "/features": "/",
+    "/grafana": "/migrate/",
+    "/observations": "/",
+    "/dashboards": "/",
+    "/agents": "/",
+    "/signals": "/",
+  },
   output: "static",
   vite: { plugins: [tailwindcss()] },
   markdown: {

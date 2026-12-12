@@ -1,20 +1,22 @@
 ---
 import ImportCoverageTable from "../components/migrate/ImportCoverageTable.astro"
-import ImportStats from "../components/migrate/ImportStats.astro"
-import MoveTour from "../components/migrate/MoveTour.astro"
-import Band from "../components/site/Band.astro"
-import PageOpening from "../components/site/PageOpening.astro"
+import Glyph from "../components/site/Glyph.astro"
+import Ridge from "../components/site/Ridge.astro"
 import MarketingLayout from "../layouts/MarketingLayout.astro"
 import { getDocLinks } from "../lib/get-doc-links"
-import { cleanImportPercent, readImportCorpus } from "../lib/import-corpus"
+import { cleanImportPercent, panelImportPercent, panelTotals, readImportCorpus } from "../lib/import-corpus"
 import { mappedPanelTypeCount, readImportCoverage } from "../lib/import-coverage"
 
 const links = await getDocLinks()
-const mapped = mappedPanelTypeCount(readImportCoverage())
-const clean = cleanImportPercent(readImportCorpus())
+const corpus = readImportCorpus()
+const panelPercent = panelImportPercent(corpus)
+const cleanPercent = cleanImportPercent(corpus)
+const totals = panelTotals(corpus)
+const panelTypes = mappedPanelTypeCount(readImportCoverage())
 const stats = [
-  ...(mapped > 0 ? [{ value: String(mapped), label: "Grafana panel types with importable options, legacy ones included" }] : []),
-  ...(clean !== null ? [{ value: `${clean}%`, label: "of the public test corpus converts with no placeholder and nothing left behind" }] : []),
+  ...(panelPercent !== null ? [{ value: String(panelPercent), unit: "%", label: `of ${totals.panels.toLocaleString("en")} panels in ${totals.dashboards} public dashboards import` }] : []),
+  ...(cleanPercent !== null ? [{ value: String(cleanPercent), unit: "%", label: "of those dashboards convert with no placeholder at all" }] : []),
+  ...(panelTypes > 0 ? [{ value: String(panelTypes), unit: "", label: "Grafana panel types with importable options, legacy ones included" }] : []),
 ]
 ---
 
@@ -22,73 +24,71 @@ const stats = [
   title="Migrate to SlashObserve"
   description="Coming from Grafana, Kibana or OpenSearch Dashboards? Grafana dashboards import with their folders, variables and links. Elasticsearch and OpenSearch connect as they are, and the KQL you typed in Discover runs there. Saved objects are not imported."
 >
-  <PageOpening eyebrow="Migrate" title="Coming from Grafana, Kibana or OpenSearch Dashboards?">
-    <p class="lead">
-      Connect the stores you already have and keep the habits you already have. A Grafana comes across one dashboard at a
-      time with every query checked. An Elasticsearch or OpenSearch index connects as it is, and the KQL you typed in
-      Discover runs here. Nothing is written back to any of them.
-    </p>
-    {
-      (links.importGuide || links.elasticsearch) && (
-        <div class="open-actions">
-          {links.importGuide && (
-            <a class="btn btn-primary" href={links.importGuide}>
-              Read the import guide
-            </a>
-          )}
-          {links.elasticsearch && (
-            <a class="btn" href={links.elasticsearch}>
-              Connect Elasticsearch
-            </a>
-          )}
+  <section class="page-hero">
+    <div class="ridge"><Ridge seed={44} height={360} rows={16} hot={11} hotX={0.82} amp={0.7} /></div>
+    <div class="wrap">
+      <div class="page-t">
+        <span class="eyebrow">Migrate</span>
+        <h1 class="h1 h1-vis">Coming from Grafana, Kibana or OpenSearch Dashboards?</h1>
+        <p class="lead">Keep your stores and your habits. Dashboards come across with every query checked, indices connect as they are, and nothing is written back.</p>
+        <div class="cta" style="justify-content: flex-start">
+          {links.importGuide && <a class="btn pri" href={links.importGuide}>Read the import guide</a>}
+          {links.elasticsearch && <a class="btn" href={links.elasticsearch}>Connect Elasticsearch</a>}
         </div>
-      )
-    }
-  </PageOpening>
-  <ImportStats stats={stats} />
-  <MoveTour links={links} />
-  <ImportCoverageTable />
-  <Band class="closing">
-    <h2 class="h2">Bring the dashboards this afternoon. Keep the queries you know.</h2>
-    <div class="closing-side">
-      <p class="p">Point it at a Grafana you can read, or at the index pattern your Discover tab uses. Nothing is written back.</p>
+      </div>
       {
-        links.importGuide && (
-          <a class="btn btn-band" href={links.importGuide}>
-            Import guide
-          </a>
+        stats.length > 0 && (
+          <div class="stats">
+            {stats.map((stat) => <div><b>{stat.value}<i>{stat.unit}</i></b><span>{stat.label}</span></div>)}
+          </div>
         )
       }
     </div>
-  </Band>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="col" style="gap: 20px; max-width: 760px">
+        <span class="num">01<i></i></span>
+        <h2 class="h2">Three moves. <em>Nothing to re-ingest.</em></h2>
+      </div>
+      <div class="steps" data-rise>
+        <div>
+          <h3 class="h3">Connect a Grafana</h3>
+          <p class="body">Point it at a Grafana you can read. Dashboards come across with their folders, variables and links, and every old link keeps resolving.</p>
+        </div>
+        <div>
+          <h3 class="h3">Connect your indices</h3>
+          <p class="body">Elasticsearch and OpenSearch connect as they are. The KQL you typed in Discover runs here. Kibana saved objects are not imported.</p>
+        </div>
+        <div>
+          <h3 class="h3">Clear the repair queue</h3>
+          <p class="body">Panels the importer cannot match stay as placeholders. Panels whose queries fail wait in the repair queue, where the agent rewrites them when you ask.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="col" style="gap: 20px; max-width: 760px; margin-bottom: 40px">
+        <span class="num">02<i></i></span>
+        <h2 class="h2">What maps, <em>what changes, what waits.</em></h2>
+        <p class="body">How each Grafana feature comes across. The numbers above are generated from the importer at every release.</p>
+      </div>
+      <ImportCoverageTable />
+      <div class="note"><Glyph name="shield" size={18} /><span>Nothing is written back to Grafana, Elasticsearch or OpenSearch. You can run both side by side for as long as you like.</span></div>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="ridge"><Ridge seed={45} height={420} rows={18} hot={14} hotX={0.3} amp={0.8} /></div>
+    <div class="wrap end-in">
+      <h2 class="h1 h1-end">Bring the dashboards<br />this afternoon.</h2>
+      <div class="cta">
+        {links.importGuide && <a class="btn pri" href={links.importGuide}>Import guide</a>}
+        {links.switchFromGrafana && <a class="btn" href={links.switchFromGrafana}>Switching from Grafana</a>}
+      </div>
+    </div>
+  </section>
 </MarketingLayout>
-
-<script>
-  import { watchInView } from "../lib/client/in-view"
-
-  watchInView()
-</script>
-
-<style>
-  :global(.band-inner.closing) {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 64px;
-    align-items: center;
-  }
-
-  .closing-side {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
-    min-width: 0;
-  }
-
-  @media (max-width: 900px) {
-    :global(.band-inner.closing) {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 20px;
-    }
-  }
-</style>

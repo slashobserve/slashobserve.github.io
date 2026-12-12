@@ -1,0 +1,32 @@
+---
+import Chart from "../site/Chart.astro"
+import Glyph from "../site/Glyph.astro"
+import Mark from "../site/Mark.astro"
+import { seriesPath } from "../../lib/ridge"
+
+const rps = seriesPath({ seed: 11, count: 50, base: 0.35, noise: 0.08, width: 300, height: 90, max: 1 })
+const timeouts = seriesPath({ seed: 12, count: 50, base: 0.25, noise: 0.05, width: 300, height: 90, max: 1, spike: { from: 0.5, to: 0.7, peak: 0.45, after: 0.05 } })
+---
+
+<div class="stage grid-bg" style="padding: 32px">
+  <div class="card">
+    <div class="card-h"><span class="m3">Dashboards /</span><b style="font-weight: 500">Checkout overview</b><span class="tag">v7</span><span class="sp chip" style="height: 26px"><Glyph name="clock" size={13} />Last 2 hours</span></div>
+    <div class="dash-grid">
+      <div><div class="m2" style="font-size: 12.5px">Requests per second</div><Chart label="Requests per second" width={300} height={90} grid={3} lines={[{ d: rps, tone: "series" }]} /></div>
+      <div style="position: relative">
+        <div class="m2" style="font-size: 12.5px">payment timeouts</div>
+        <Chart label="payment timeouts with a comment pinned on the peak" width={300} height={90} grid={3} point={[186, 40]} lines={[{ d: timeouts, tone: "accent" }]} />
+        <span style="position: absolute; left: 52%; top: 18px"><Mark kind="p1" text="PR" size={20} /></span>
+      </div>
+    </div>
+    <div style="padding: 14px; border-top: 1px solid var(--border)" class="col">
+      <div class="msg"><Mark kind="p1" text="PR" /><div><div class="who"><b>Priya</b>on payment timeouts</div>Add a per-pod breakdown under it.</div></div>
+      <div class="digest proposal">
+        <div class="k"><Glyph name="branch" size={13} />revise · proposal ready</div>
+        <div class="t">Add "payment timeouts by pod" under payment timeouts</div>
+        <div class="diff" style="padding: 6px 0 0; border: 0"><span class="a">+ panel  payment timeouts by pod</span><br /><span class="c">~ panel  payment timeouts  gridPos.h 8 → 6</span></div>
+        <div class="row" style="margin-top: 6px"><span class="chip fill">Apply as version 8</span><span class="chip">Discard</span></div>
+      </div>
+    </div>
+  </div>
+</div>

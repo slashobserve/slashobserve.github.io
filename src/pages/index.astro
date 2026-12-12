@@ -1,26 +1,196 @@
 ---
-import BringWhatYouBuilt from "../components/home/BringWhatYouBuilt.astro"
-import HomeHero from "../components/home/HomeHero.astro"
-import SameRules from "../components/home/SameRules.astro"
-import StoresStrip from "../components/home/StoresStrip.astro"
-import HomeTour from "../components/home/HomeTour.astro"
-import RunsOnBand from "../components/site/RunsOnBand.astro"
-import SurfacesSection from "../components/site/SurfacesSection.astro"
+import AnswerVisual from "../components/home/AnswerVisual.astro"
+import Chapter from "../components/home/Chapter.astro"
+import DashboardVisual from "../components/home/DashboardVisual.astro"
+import HeroApp from "../components/home/HeroApp.astro"
+import ObservationVisual from "../components/home/ObservationVisual.astro"
+import ThreadVisual from "../components/home/ThreadVisual.astro"
+import WatcherVisual from "../components/home/WatcherVisual.astro"
+import CopyCommand from "../components/site/CopyCommand.astro"
+import Glyph from "../components/site/Glyph.astro"
+import Mark from "../components/site/Mark.astro"
+import Ridge from "../components/site/Ridge.astro"
 import MarketingLayout from "../layouts/MarketingLayout.astro"
 import { getDocLinks } from "../lib/get-doc-links"
+import { cleanImportPercent, panelImportPercent, panelTotals, readImportCorpus } from "../lib/import-corpus"
+import { mappedPanelTypeCount, readImportCoverage } from "../lib/import-coverage"
+import type { GlyphName } from "../lib/glyphs"
+import { INSTALL_COMMAND, RELEASE_NOTES_URL, readSiteFacts, releaseLabel } from "../lib/site-facts"
+import { getStartedHref, MIGRATE_PATH } from "../lib/site-nav"
 
 const links = await getDocLinks()
+const getStarted = getStartedHref(links)
+const release = releaseLabel(readSiteFacts())
+const corpus = readImportCorpus()
+const panelPercent = panelImportPercent(corpus)
+const cleanPercent = cleanImportPercent(corpus)
+const totals = panelTotals(corpus)
+const panelTypes = mappedPanelTypeCount(readImportCoverage())
+const stores = ["Prometheus", "ClickHouse", "Loki", "Tempo", "Jaeger", "Elasticsearch", "OpenSearch"]
+
+const features: [GlyphName, string, string][] = [
+  ["server", "One container", "The server is a single image beside Postgres. Run it on a laptop, a VM or Kubernetes."],
+  ["cpu", "Your model, your key", "Pick the provider and the model, local ones included. Only tool results reach the model you configure."],
+  ["shield", "Checked before saved", "Every query an agent writes runs against the real store before it lands on a dashboard."],
+  ["history", "Everything versioned", "Every change has an author and a version. Compare any two and restore an older one."],
+  ["users", "Sign in your way", "OpenID Connect for people, scoped keys for scripts and service accounts."],
+  ["open", "Open source", "Apache-2.0, built in the open. Read every line that touches your data."],
+]
+
+const questions: [string, string][] = [
+  ["Is it open source?", "Yes. The workspace, the agent runtime, the CLI and the MCP server are Apache-2.0 and live in one repository."],
+  ["Which stores does it read?", "Prometheus, ClickHouse, Loki, Tempo, Jaeger, Elasticsearch and OpenSearch, each in its own query language. Your data stays where it is."],
+  ["Which models work?", "Any provider you configure, including local models. Each question can pick its model and effort, and the built-in agent can be switched off."],
+  ["Where does my data go?", "Nowhere you don't send it. The server runs in your network; only the results of the agent's tool calls go to the model you chose."],
+  ["What does pre-1.0 mean?", "We ship often and a release can include breaking changes. Every release has notes, and the docs match the version you run."],
+]
 ---
 
 <MarketingLayout
-  title="SlashObserve: observability workspace for humans and agents"
-  description="Metrics, logs and traces across Prometheus, ClickHouse, Loki, Tempo, Jaeger, Elasticsearch and OpenSearch, with dashboards, a logs page, a trace view and an agent that queries all of them. Ask for a dashboard in a sentence and get one that works. Open source and self-hosted."
+  title="SlashObserve: the observability workspace for humans and agents"
+  description="Ask about production in plain words. Observer reads your metrics, logs and traces, shows what it checked, and your team picks it up from there. Open source and self-hosted."
 >
-  <HomeHero quickStart={links.quickStart} />
-  <StoresStrip />
-  <SameRules />
-  <HomeTour askAndComment={links.askAndComment} />
-  <BringWhatYouBuilt />
-  <SurfacesSection lead="The web app, the observe CLI, and MCP for Claude Code and other MCP clients. Same save checks everywhere." />
-  <RunsOnBand quickStart={links.quickStart} />
+  <section class="hero">
+    <div class="ridge"><Ridge seed={7} height={620} rows={30} hot={19} hotX={0.9} /></div>
+    <div class="wrap hero-t">
+      {
+        release && (
+          <a class="pill" href={RELEASE_NOTES_URL}>
+            <span class="tg">{release}</span>Observer, threads and agents that wake on their own<Glyph name="chev" size={14} />
+          </a>
+        )
+      }
+      <h1 class="h1">The observability workspace<br class="br-d" /> for humans and agents.</h1>
+      <p class="lead">Ask about production in plain words. Observer reads your metrics, logs and traces, shows what it checked, and your team picks it up from there.</p>
+      <div class="cta">
+        {getStarted && <a class="btn pri" href={getStarted}>Get started</a>}
+        <CopyCommand command={INSTALL_COMMAND} />
+      </div>
+    </div>
+    <div class="wrap"><div class="hero-shot">
+      <HeroApp />
+    </div></div>
+  </section>
+
+  <section class="strip">
+    <div class="wrap">
+      <p class="strip-cap">Reads the stores you already run. Nothing to re-ingest.</p>
+      <div class="strip-in">{stores.map((store) => <span>{store}</span>)}</div>
+    </div>
+  </section>
+
+  <section class="manifesto">
+    <div class="wrap">
+      <p data-rise>
+        Incidents are solved in groups. <b>Yet the evidence lives in one person's terminal and the agent's answer in another's chat.</b> SlashObserve puts the question, the queries, the people and the agents in one room, and keeps what they learn.
+      </p>
+    </div>
+  </section>
+
+  <Chapter id="ask" num="01" facts={["Numbered citations open the exact query", "Checked and not checked, stated every time", "Pick the model and effort per question"]}>
+    <Fragment slot="title">Ask in plain words. <em>Get answers with receipts.</em></Fragment>
+    <Fragment slot="body">Every answer cites the queries behind it and says what it checked and what it didn't. Open a citation to see the chart, the query and the store.</Fragment>
+    <AnswerVisual />
+  </Chapter>
+
+  <Chapter id="threads" num="02" flip facts={["Live steps you can follow or stop", "Findings with the evidence attached", "Teammates reply in the same thread"]}>
+    <Fragment slot="title">Hard questions get <em>their own thread.</em></Fragment>
+    <Fragment slot="body">When a question needs digging, Observer investigates in a thread: it plans, reads traces and logs, and comes back with a finding. The chat keeps a one-line digest, so nobody drowns in steps.</Fragment>
+    <ThreadVisual />
+  </Chapter>
+
+  <Chapter id="keep" num="03" facts={["Patterns across runs, not just one answer", "Every block says who added it", "Share a frozen copy as the RCA"]}>
+    <Fragment slot="title">What you learn <em>stays on the page.</em></Fragment>
+    <Fragment slot="body">Save an answer as an observation: a living page that collects findings, charts and notes as people and agents add to them. Next week's incident starts where this one ended.</Fragment>
+    <ObservationVisual />
+  </Chapter>
+
+  <Chapter id="dashboards" num="04" flip facts={["Comments pinned to a point, a range or a row", "Proposals show the diff before you apply", "Every version kept, every change authored"]}>
+    <Fragment slot="title">Dashboards that <em>check their own work.</em></Fragment>
+    <Fragment slot="body">Comment on any point of a chart and ask Observer to change it. You get a proposal with a diff, its queries already run against the store, and you decide.</Fragment>
+    <DashboardVisual />
+  </Chapter>
+
+  <Chapter id="watch" num="05" facts={["Triggers backtested on recent data", "Budgets per run and per month", "Pause one agent, or all of them"]}>
+    <Fragment slot="title">Agents that <em>wake on their own.</em></Fragment>
+    <Fragment slot="body">Describe a watcher in a sentence. It wakes on deploys, alert rules or a schedule, investigates, and tells only the people it should, in a chat everyone can read.</Fragment>
+    <WatcherVisual />
+  </Chapter>
+
+  <section class="sec" id="agents">
+    <div class="wrap">
+      <div class="col" style="gap: 20px; max-width: 760px">
+        <span class="num">06<i></i></span>
+        <h2 class="h2">Bring any agent. <em>They all sit at the same table.</em></h2>
+        <p class="body">Observer is built in and runs on the model you choose. Claude Code, Cursor and any MCP client connect as named teammates. Agents from other systems talk to yours over A2A.</p>
+      </div>
+      <div class="agents" data-rise>
+        <div>
+          <div class="marks"><Mark kind="observer" /></div>
+          <h3 class="h3">Observer</h3>
+          <p class="body" style="font-size: 15.5px">The shared agent of your workspace. Pick the model and the effort for each question; it answers in the chat where you asked.</p>
+          <div class="code" set:html={"<i># any provider, or a local model</i>\n<b>SLASHOBSERVE_LLM_PROVIDER</b>=anthropic"} />
+        </div>
+        <div>
+          <div class="marks"><Mark kind="agent" text="CC" /><Mark kind="agent" text="CU" /><Mark kind="agent" text="CX" /></div>
+          <h3 class="h3">Your coding agents</h3>
+          <p class="body" style="font-size: 15.5px">Connect once over MCP. They query every store, build dashboards and leave their work in the open, with your name next to theirs.</p>
+          <div class="code" set:html={"<b>claude mcp add</b> --transport http \\\n  slashobserve https://observe.example.com/mcp"} />
+        </div>
+        <div>
+          <div class="marks"><Mark kind="agent" /><Mark kind="agent" text="A2" /></div>
+          <h3 class="h3">Saved and A2A agents</h3>
+          <p class="body" style="font-size: 15.5px">Describe a watcher in a sentence and it wakes on deploys, rules or a schedule. Agents elsewhere can ask yours, and yours can ask them.</p>
+          <div class="code" set:html={"<i>\"Watch checkout after every payment\n deploy and tell me if 5xx moves.\"</i>"} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="self-host">
+    <div class="wrap">
+      <div class="col" style="gap: 20px; max-width: 760px">
+        <span class="num">07<i></i></span>
+        <h2 class="h2">Yours to run. <em>Nothing leaves unless you send it.</em></h2>
+      </div>
+      <div class="feat">
+        {features.map(([icon, title, body]) => <div><h3 class="h4"><Glyph name={icon} size={18} />{title}</h3><p>{body}</p></div>)}
+      </div>
+      <div class="mig" data-rise>
+        <div class="col" style="gap: 18px">
+          <span class="eyebrow">Migrate</span>
+          <h3 class="h2 h2-sm">Bring the dashboards you already have.</h3>
+          <p class="body">Point it at a Grafana and your folders, variables and links come across. Panels that don't fit wait in a repair queue, and old links keep working.</p>
+          <div class="row" style="margin-top: 6px"><a class="btn s" href={MIGRATE_PATH}>How migration works <Glyph name="arrow" size={15} /></a></div>
+        </div>
+        <div class="bars">
+          {panelPercent !== null && <div class="bar"><span>Panels imported</span><span class="tr"><i style={`width: ${panelPercent}%`}></i></span><span class="v">{panelPercent}%</span></div>}
+          {cleanPercent !== null && <div class="bar"><span>Clean dashboards</span><span class="tr"><i style={`width: ${cleanPercent}%`}></i></span><span class="v">{cleanPercent}%</span></div>}
+          {panelTypes > 0 && <div class="bar"><span>Panel types</span><span class="tr"><i style="width: 100%"></i></span><span class="v">{panelTypes}</span></div>}
+          {totals.dashboards > 0 && <span class="m3" style="font-size: 12.5px">{totals.imported.toLocaleString("en")} of {totals.panels.toLocaleString("en")} panels across {totals.dashboards} public dashboards, measured at every release.</span>}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="faq">
+        <div class="col" style="gap: 16px"><span class="num">08<i></i></span><h2 class="h2">Questions.</h2></div>
+        <div class="qa">{questions.map(([q, a]) => <div><b>{q}</b><p>{a}</p></div>)}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="ridge"><Ridge seed={21} height={420} rows={18} hot={14} hotX={0.78} amp={0.9} /></div>
+    <div class="wrap end-in">
+      <h2 class="h1 h1-end">Ask production<br />a question.</h2>
+      <p class="lead" style="text-align: inherit">Run the demo on your laptop in a few minutes, then point it at your own stores.</p>
+      <div class="cta">
+        <CopyCommand command={INSTALL_COMMAND} />
+        {getStarted && <a class="btn" href={getStarted}>Read the quick start</a>}
+      </div>
+    </div>
+  </section>
 </MarketingLayout>

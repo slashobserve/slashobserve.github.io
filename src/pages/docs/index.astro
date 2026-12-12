@@ -1,10 +1,8 @@
 ---
 import LinkGroup from "@/components/docs-landing/LinkGroup.astro"
 import QuickStart from "@/components/docs-landing/QuickStart.astro"
-import CliReference from "@/components/product/CliReference.astro"
-import McpConfig from "@/components/product/McpConfig.astro"
 import DocsSearch from "@/components/site/DocsSearch.astro"
-import PageOpening from "@/components/site/PageOpening.astro"
+import Ridge from "@/components/site/Ridge.astro"
 import MarketingLayout from "@/layouts/MarketingLayout.astro"
 import { REFERENCE_GROUP, TOPIC_GROUPS, resolveGroups } from "@/lib/docs-landing"
 import { getDocIds } from "@/lib/get-doc-links"
@@ -18,81 +16,57 @@ const [reference] = resolveGroups([REFERENCE_GROUP], ids)
   title="Docs | SlashObserve"
   description="Start with the demo stack, then connect your own stores. One page per topic, built from the repository at every release."
 >
-  <PageOpening eyebrow="Guides and reference" title="Docs">
-    <p class="lead">
-      Start with the demo stack, then connect your own stores. One page per topic, built from the repository at every
-      release.
-    </p>
-    <DocsSearch placeholder="Search the docs" shortcut />
-  </PageOpening>
-
-  <section class="wrap landing-top">
-    <div class="cols2 top-grid">
-      <QuickStart />
-      <div class="lined topics">
-        {topics.map((group) => <LinkGroup group={group} />)}
+  <section class="page-hero">
+    <div class="ridge"><Ridge seed={52} height={360} rows={16} hot={5} hotX={0.86} amp={0.6} /></div>
+    <div class="wrap">
+      <div class="page-t">
+        <span class="eyebrow">Docs</span>
+        <h1 class="h1 h1-vis">Run it, connect it, ask it.</h1>
+        <p class="lead">Start with the demo stack, then connect your own stores. One page per topic, built from the repository at every release.</p>
+        <DocsSearch placeholder="Search the docs" shortcut />
       </div>
     </div>
   </section>
 
-  <section class="sunk">
-    <div class="wrap landing-ref">
-      <div class="split ref-split" data-in-view="rise">
-        <CliReference />
-        <div class="ref-side">
-          <McpConfig />
-          {reference && <LinkGroup group={reference} />}
-        </div>
+  <section class="sec docs-top">
+    <div class="wrap docs-land">
+      <QuickStart />
+      <div class="topics">
+        {topics.map((group) => <LinkGroup group={group} />)}
+        {reference && <LinkGroup group={reference} />}
       </div>
     </div>
   </section>
 </MarketingLayout>
 
 <style>
-  .landing-top {
-    padding-bottom: 64px;
+  .docs-top {
+    padding-top: 72px;
+    padding-bottom: 140px;
   }
 
-  .top-grid {
+  .docs-land {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: 56px;
     align-items: start;
-    gap: 40px;
   }
 
   .topics {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .landing-ref {
-    padding-top: 56px;
-    padding-bottom: 80px;
-  }
-
-  .ref-split {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    align-items: start;
-    gap: 40px;
-  }
-
-  .ref-side {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-    min-width: 0;
+    gap: 40px 32px;
   }
 
   @media (max-width: 900px) {
-    .landing-top {
-      padding-bottom: 40px;
+    .docs-top {
+      padding-top: 48px;
+      padding-bottom: 96px;
     }
 
-    .ref-split {
+    .docs-land {
       grid-template-columns: minmax(0, 1fr);
-      gap: 24px;
-    }
-
-    .landing-ref {
-      padding-top: 40px;
-      padding-bottom: 56px;
+      gap: 40px;
     }
   }
 
@@ -102,9 +76,3 @@ const [reference] = resolveGroups([REFERENCE_GROUP], ids)
     }
   }
 </style>
-
-<script>
-  import { watchInView } from "../../lib/client/in-view"
-
-  watchInView()
-</script>

@@ -1,0 +1,22 @@
+---
+import Glyph from "../site/Glyph.astro"
+import Mark from "../site/Mark.astro"
+
+const runs: [string, string, boolean][] = [
+  ["today 13:41", "payment timed out after its deploy; checkout 5xx followed", true],
+  ["thu 16:40", "5xx after payment 2026.12.11-1, recovered in 5 min", false],
+  ["tue 10:12", "5xx after payment 2026.12.09-1, recovered in 6 min", false],
+]
+---
+
+<div class="stage">
+  <div class="card">
+    <div class="card-h"><Glyph name="doc" size={15} /><b style="font-weight: 500">Checkout 5xx after payment deploys</b><span class="sp row"><Mark kind="p1" text="PR" size={20} /><Mark kind="p3" text="AR" size={20} /><Mark kind="observer" size={20} /></span></div>
+    <div class="card-b col" style="gap: 6px">
+      <span class="eyebrow" style="font-size: 11px">Pattern</span>
+      <span style="font-size: 15px">checkout 5xx has followed 3 payment deploys this week. Two recovered on their own within 6 minutes; today's needed a rollback.</span>
+    </div>
+    {runs.map(([when, what, hot]) => <div class="ln"><span class:list={["tag", { red: hot }]}>{when}</span><span class:list={["ell", { m2: !hot }]}>{what}</span><span class="sp m3 mono" style="font-size: 11px">run</span></div>)}
+    <div class="ln" style="background: var(--canvas)"><span class="m3" style="font-size: 12.5px">Saved from a chat by Priya · 3 people and Observer added to it</span></div>
+  </div>
+</div>

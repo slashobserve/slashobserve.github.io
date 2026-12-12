@@ -1,38 +1,35 @@
 ---
 import DocsSearch from "../components/site/DocsSearch.astro"
-import PageOpening from "../components/site/PageOpening.astro"
+import Ridge from "../components/site/Ridge.astro"
 import MarketingLayout from "../layouts/MarketingLayout.astro"
 import { getDocLinks } from "../lib/get-doc-links"
 
 const links = await getDocLinks()
 ---
 
-<MarketingLayout
-  title="Page not found | SlashObserve"
-  description="This page does not exist."
-  canonical={false}
->
+<MarketingLayout title="Page not found | SlashObserve" description="This page does not exist." canonical={false}>
   <meta slot="head" name="robots" content="noindex" />
-  <div class="not-found">
-    <PageOpening eyebrow="404" title="No data for this page">
-      <p class="lead">
-        The address may be old, or the page moved when the docs were reorganised. Search the docs, or start from one
-        of these.
-      </p>
-      <DocsSearch placeholder="Search docs" fromPath />
-      <div class="open-actions">
-        <a class="btn btn-primary" href="/">Home</a>
-        {links.quickStart && <a class="btn" href={links.quickStart}>Quick start</a>}
-        {links.reference && <a class="btn" href={links.reference}>Reference</a>}
+  <section class="page-hero nf">
+    <div class="ridge"><Ridge seed={404} height={360} rows={16} hot={8} hotX={0.5} amp={-0.6} /></div>
+    <div class="wrap">
+      <div class="page-t">
+        <span class="eyebrow">404</span>
+        <h1 class="h1 h1-vis">No data for this page.</h1>
+        <p class="lead">The address may be old, or the page moved when the docs were reorganised. Search the docs, or start from one of these.</p>
+        <DocsSearch placeholder="Search docs" fromPath />
+        <div class="cta" style="justify-content: flex-start">
+          <a class="btn pri" href="/">Home</a>
+          {links.quickStart && <a class="btn" href={links.quickStart}>Quick start</a>}
+          {links.reference && <a class="btn" href={links.reference}>Reference</a>}
+        </div>
       </div>
-    </PageOpening>
-  </div>
+    </div>
+  </section>
 </MarketingLayout>
 
 <style>
-  .not-found {
-    min-height: calc(100svh - 64px);
-    padding-bottom: 64px;
-    box-sizing: border-box;
+  .nf {
+    min-height: calc(100svh - 68px);
+    padding-bottom: 96px;
   }
 </style>

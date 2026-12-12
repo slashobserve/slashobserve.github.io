@@ -1,0 +1,25 @@
+---
+import { GLYPHS, type GlyphName } from "../../lib/glyphs"
+
+interface Props {
+  name: GlyphName
+  size?: number
+  stroke?: number
+}
+
+const { name, size = 16, stroke = 1.8 } = Astro.props
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={stroke}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  style="flex: none"
+  set:html={GLYPHS[name]}
+/>

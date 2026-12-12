@@ -1,35 +1,59 @@
 ---
-import Window from "../product/Window.astro"
 import CopyCommand from "../site/CopyCommand.astro"
-import PreReleaseNote from "../site/PreReleaseNote.astro"
-import { INSTALL_COMMAND } from "../../lib/site-facts"
+import { INSTALL_COMMAND, RELEASE_NOTES_URL, readSiteFacts, releaseLabel, showsPreReleaseNotice } from "../../lib/site-facts"
+
+const facts = readSiteFacts()
+const release = releaseLabel(facts)
+const demo = "git clone https://github.com/slashobserve/slashobserve\ncd slashobserve && make demo\nopen http://localhost:58080"
+const model = "export SLASHOBSERVE_LLM_PROVIDER=anthropic\nexport SLASHOBSERVE_LLM_API_KEY=<your Anthropic API key>"
 ---
 
-<Window title="Quick start" lights={false}>
-  <div class="body">
-    <p class="p">
-      With Docker and git. The demo runs the OpenTelemetry Astronomy Shop beside Prometheus, ClickHouse, Loki, Tempo and
-      Jaeger, with one dashboard of its telemetry; <span class="mono">make demo-search</span> adds Elasticsearch and
-      OpenSearch. The first start pulls about 12 GB of images, and the stack is healthy about a minute after that.
-    </p>
-    <div class="code"><span class="tl">git clone https://github.com/slashobserve/slashobserve</span><span class="tl">cd slashobserve &amp;&amp; make demo</span><span class="tl">open http://localhost:58080</span></div>
-    <p class="p">When you want the agent, export a model key before <span class="mono">make demo</span>:</p>
-    <div class="code"><span class="tl">export SLASHOBSERVE_LLM_PROVIDER=anthropic</span><span class="tl">{"export SLASHOBSERVE_LLM_API_KEY=<your Anthropic API key>"}</span></div>
-    <p class="p">The CLI installs with one line:</p>
-    <CopyCommand command={INSTALL_COMMAND} />
-    <PreReleaseNote />
-  </div>
-</Window>
+<div class="qs">
+  <span class="eyebrow">Quick start</span>
+  <p class="body">With Docker and git. The demo runs the OpenTelemetry Astronomy Shop beside Prometheus, ClickHouse, Loki, Tempo and Jaeger, and <span class="mono">make demo-search</span> adds Elasticsearch and OpenSearch. The first start pulls about 12 GB of images.</p>
+  <div class="code">{demo}</div>
+  <p class="body">When you want the agent, export a model key before <span class="mono">make demo</span>:</p>
+  <div class="code">{model}</div>
+  <p class="body">The CLI installs with one line:</p>
+  <CopyCommand command={INSTALL_COMMAND} />
+  {
+    showsPreReleaseNotice(facts) && (
+      <p class="m3 pre">
+        {release && <span class="tag">{release}</span>} SlashObserve is under active development, and releases before 1.0 can include breaking changes. Read the <a href={RELEASE_NOTES_URL}>release notes</a> before you upgrade.
+      </p>
+    )
+  }
+</div>
 
 <style>
-  .body {
+  .qs {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    padding: 16px;
+    gap: 14px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--canvas);
+    min-width: 0;
   }
 
-  .p {
-    font-size: 14px;
+  .qs .body {
+    font-size: 15px;
+  }
+
+  .pre {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .pre a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 900px) {
+    .qs {
+      padding: 20px;
+    }
   }
 </style>

@@ -1,13 +1,11 @@
 ---
-import Section from "../site/Section.astro"
-import SectionHead from "../site/SectionHead.astro"
 
 type Status = "Maps" | "Changes" | "Waits"
 
 const STATUS_TONE: Record<Status, string> = {
-  Maps: "tone-ok",
-  Changes: "tone-s4",
-  Waits: "tone-mfg",
+  Maps: "acc",
+  Changes: "warn",
+  Waits: "",
 }
 
 type NotePart = string | { mono: string }
@@ -95,49 +93,74 @@ const rows: { feature: string; status: Status; note: NotePart[] }[] = [
 ]
 ---
 
-<Section sunk>
-  <SectionHead
-    eyebrow="Coverage"
-    title="What maps, what changes, what waits."
-    lead="How each Grafana feature comes across. The numbers above are generated from the importer at every release; this table describes the mapping."
-  />
-  <div class="win" data-in-view="rise">
-    <div class="scroll">
-      <table class="tbl coverage">
-        <thead>
+<div class="scroll cov" data-rise>
+  <table class="cov-t">
+    <thead>
+      <tr>
+        <th class="col-feature">Grafana feature</th>
+        <th class="col-status">Status</th>
+        <th>What happens on import</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
           <tr>
-            <th class="col-feature">Grafana feature</th>
-            <th class="col-status">Status</th>
-            <th>What happens on import</th>
+            <td class="f">{row.feature}</td>
+            <td><span class:list={["tag", STATUS_TONE[row.status]]}>{row.status}</span></td>
+            <td class="n">{row.note.map((part) => (typeof part === "string" ? part : <span class="mono">{part.mono}</span>))}</td>
           </tr>
-        </thead>
-        <tbody>
-          {
-            rows.map((row) => (
-              <tr>
-                <td>{row.feature}</td>
-                <td>
-                  <span class="row">
-                    <span class:list={["dot", STATUS_TONE[row.status]]} />
-                    {row.status}
-                  </span>
-                </td>
-                <td class="k">
-                  {row.note.map((part) => (typeof part === "string" ? part : <span class="mono">{part.mono}</span>))}
-                </td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
-    </div>
-  </div>
-</Section>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
 
 <style>
-  .coverage {
-    min-width: 640px;
-    font-size: 13.5px;
+  .cov {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--canvas);
+  }
+
+  .cov-t {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    font-size: 14.5px;
+  }
+
+  th {
+    text-align: left;
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--mfg);
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .f {
+    color: var(--fg);
+    font-weight: 500;
+  }
+
+  .n {
+    color: var(--sfg);
+    line-height: 1.55;
   }
 
   .col-feature {
